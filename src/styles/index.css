@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* Narrow local fallback so headlines keep their shape while Archivo loads. */
+@font-face {
+  font-family: 'Headline Fallback';
+  src: local('Arial Narrow Bold'), local('ArialNarrow-Bold'), local('Roboto Condensed Bold');
+  font-weight: 100 900;
+}
+
+/* ---- Design tokens. Red, navy and steel are sampled from the logo file. ---- */
+@theme {
+  --color-*: initial;
+  --color-red: #ea0729;
+  --color-red-deep: #c30521;
+  --color-navy: #1f2945;
+  --color-navy-deep: #161e35;
+  --color-steel: #b9bbc5;
+  --color-paper: #f6f2eb;
+  --color-sand: #e9e1d4;
+  --color-white: #ffffff;
+  --color-ink: #1f2945;
+  --color-ink-soft: #515a72;
+
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Archivo Variable', 'Headline Fallback', 'Arial Narrow', sans-serif;
+
+  --text-hero: clamp(3.5rem, 1.6rem + 7.4vw, 9rem);
+  --text-title: clamp(2.75rem, 1.7rem + 4.4vw, 6rem);
+  --text-heading: clamp(1.875rem, 1.45rem + 1.7vw, 3rem);
+  --text-item: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+
+  --breakpoint-3xl: 120rem;
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --header-h: 4.5rem;
+  --order-bar-h: 0rem;
+}
+@media (width >= 64rem) {
+  :root { --header-h: 5.5rem; }
+}
+@media (width < 48rem) {
+  :root { --order-bar-h: calc(3.75rem + env(safe-area-inset-bottom)); }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: var(--order-bar-h);
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--focus, var(--color-navy)); outline-offset: 3px; }
+  ::selection { background: var(--color-red); color: var(--color-white); }
+  button { cursor: pointer; }
+  source { display: none; }
+  address { font-style: normal; }
+}
+
+/* ---- Type styles ---- */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 66%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+}
+@utility dish {
+  font-family: var(--font-display);
+  font-stretch: 78%;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ---- Layout ---- */
+@utility wrap {
+  width: 100%;
+  max-width: 120rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility section-y { padding-block: var(--section); }
+
+/* ---- Colour fields. Everything inside a field reads its colours from here. ---- */
+@utility field-hot {
+  background: var(--color-red);
+  color: var(--color-white);
+  --muted: var(--color-white);
+  --line: rgb(255 255 255 / 0.45);
+  --focus: var(--color-white);
+  --btn-bg: var(--color-white);
+  --btn-ink: var(--color-navy);
+  --btn-hover: var(--color-paper);
+}
+@utility field-cool {
+  background: var(--color-navy);
+  color: var(--color-white);
+  --muted: #d3d6df;
+  --line: rgb(255 255 255 / 0.28);
+  --focus: var(--color-white);
+  --btn-bg: var(--color-red);
+  --btn-ink: var(--color-white);
+  --btn-hover: var(--color-red-deep);
+}
+@utility field-paper {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  --muted: var(--color-ink-soft);
+  --line: rgb(31 41 69 / 0.3);
+  --focus: var(--color-navy);
+  --btn-bg: var(--color-red);
+  --btn-ink: var(--color-white);
+  --btn-hover: var(--color-red-deep);
+}
+
+/* ---- Buttons ---- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.75rem clamp(1rem, 4.4vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  background: var(--btn-bg, var(--color-red));
+  color: var(--btn-ink, var(--color-white));
+  transition: background-color 160ms ease, color 160ms ease;
+  &:hover { background: var(--btn-hover, var(--color-red-deep)); }
+}
+@utility btn-line {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  &:hover { background: var(--line, rgb(31 41 69 / 0.12)); }
+}
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-thickness 120ms;
+  &:hover { text-decoration-thickness: 3px; }
+}
+@utility rule { border-color: var(--line, rgb(31 41 69 / 0.22)); }
+
+/* ---- Motion ---- */
+@utility photo-hover {
+  overflow: hidden;
+  & img { transition: scale 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  &:hover img { scale: 1.035; }
+}
+@utility fade-in { animation: fade-in 450ms ease both; }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes settle { from { scale: 1.07; } to { scale: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .settle { overflow: hidden; }
+    .settle img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Horizontal scrollers (mobile categories, menu tabs) ---- */
+@utility scroller {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* ---- Native dialogs: mobile menu and photo viewer ---- */
+dialog { max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(22 30 53 / 0.72); }
+.drawer[open] { animation: drawer 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.drawer[open]::backdrop { animation: fade-in 260ms ease; }
+@keyframes drawer { from { translate: 100% 0; } }
+[dir='rtl'] .drawer[open] { animation-name: drawer-rtl; }
+@keyframes drawer-rtl { from { translate: -100% 0; } }
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }

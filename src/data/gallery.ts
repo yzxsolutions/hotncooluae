@@ -1,0 +1,34 @@
+/**
+ * Gallery photos, in display order. `shape` sets how much room a photo takes.
+ * Interior, dining-area and team photos are deliberately missing: only real
+ * photographs of the restaurant belong here. Add them as 'Restaurant' when available.
+ */
+import type { PhotoName } from './photos'
+
+export type GalleryGroup = 'Food' | 'Grill' | 'Drinks' | 'Restaurant'
+
+export interface GalleryItem {
+  photo: PhotoName
+  caption: string
+  group: GalleryGroup
+  shape: 'wide' | 'tall' | 'square'
+  onHome?: boolean
+}
+
+export const gallery: GalleryItem[] = [
+  { photo: 'grill-smoke', caption: 'Chicken on the grill', group: 'Grill', shape: 'wide', onHome: true },
+  { photo: 'biriyani-platter', caption: 'Biriyani on the leaf', group: 'Food', shape: 'tall', onHome: true },
+  { photo: 'wraps', caption: 'Chicken wraps', group: 'Food', shape: 'square', onHome: true },
+  { photo: 'combo-burger-wings', caption: 'Burger, chicken and fries', group: 'Food', shape: 'wide', onHome: true },
+  { photo: 'juices-row', caption: 'Fresh juices', group: 'Drinks', shape: 'square', onHome: true },
+  { photo: 'grill-hands', caption: 'Turning the marinade', group: 'Grill', shape: 'tall' },
+  { photo: 'dessert', caption: 'Warm chocolate cake', group: 'Food', shape: 'wide' },
+  { photo: 'chai', caption: 'Tea, strong and milky', group: 'Drinks', shape: 'tall' },
+  { photo: 'shawarma', caption: 'Chicken shawarma', group: 'Food', shape: 'wide' },
+  { photo: 'club-sandwich', caption: 'Club sandwich', group: 'Food', shape: 'tall' },
+  { photo: 'milkshake', caption: 'Chocolate milkshake', group: 'Drinks', shape: 'tall' },
+  { photo: 'kitchen-flame', caption: 'High flame', group: 'Grill', shape: 'tall' },
+  { photo: 'burger-crispy', caption: 'Crispy chicken burger', group: 'Food', shape: 'wide' },
+  { photo: 'fried-chicken', caption: 'Crispy fried chicken', group: 'Food', shape: 'tall' },
+  { photo: 'brownie', caption: 'Brownie and ice cream', group: 'Food', shape: 'wide' },
+]

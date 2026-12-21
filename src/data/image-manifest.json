@@ -1,0 +1,267 @@
+{
+  "biriyani-claypot": {
+    "folder": "banners",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "biriyani-claypot-tall": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "biriyani-kerala": {
+    "folder": "banners",
+    "width": 2795,
+    "height": 3696,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "biriyani-leaf": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 3200,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "biriyani-platter": {
+    "folder": "gallery",
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "brownie": {
+    "folder": "gallery",
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "burger-crispy": {
+    "folder": "banners",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "burger-zinger": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 1525,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "chai": {
+    "folder": "menu",
+    "width": 1848,
+    "height": 2707,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "club-sandwich": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 3203,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "combo-burger-wings": {
+    "folder": "banners",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "dessert": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "fried-chicken": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 3182,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "fried-chicken-red": {
+    "folder": "banners",
+    "width": 2400,
+    "height": 4265,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "grill-hands": {
+    "folder": "gallery",
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "grill-smoke": {
+    "folder": "gallery",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "grilled-chicken": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "juices-plate": {
+    "folder": "banners",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "juices-row": {
+    "folder": "menu",
+    "width": 1824,
+    "height": 2520,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "kitchen-flame": {
+    "folder": "gallery",
+    "width": 1967,
+    "height": 3496,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600
+    ]
+  },
+  "milkshake": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "shawarma": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "wraps": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 2400,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  }
+}
