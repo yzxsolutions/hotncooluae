@@ -11,8 +11,11 @@ The site is complete, but these facts were not supplied. Nothing has been invent
 | --- | --- | --- |
 | Dishes, descriptions and categories. The current menu is a **draft** based on the project brief | `src/data/menu.ts`, then `menuVerified: true` in `src/config/site.ts` | The menu page asks visitors to call for today's dishes and prices |
 | Prices (AED) | `price` on each dish in `src/data/menu.ts` | Prices are hidden |
-| Branch address, opening hours, Google Maps link | `src/data/branches.ts` | "Call us for directions and today's opening hours" |
-| WhatsApp number | `whatsapp` in `src/config/site.ts` | WhatsApp buttons are hidden |
+| Five branches and the corporate office: names, addresses, phone numbers. See [Branches](#branches) | `confirmed: true` on each place in `src/data/branches.ts` | The Locations page is not published, and visitors are asked to call |
+| Gold Souk Extension landline, +971 4 223 3394: not on the branch's Google listing | `src/data/branches.ts` | Not published |
+| Which branch numbers use WhatsApp | `whatsapp` on each branch in `src/data/branches.ts` | No WhatsApp button on that branch |
+| Opening hours | Not supplied, and the site has no field for them yet | Visitors are asked to call |
+| Main WhatsApp number | `whatsapp` in `src/config/site.ts` | WhatsApp buttons are hidden |
 | Online ordering link | `orderUrl` in `src/config/site.ts` | Order buttons call 06 522 2866 |
 | Social profiles. The logo artwork shows the handle `hotncool.uae` | `social` in `src/config/site.ts` | Links are hidden |
 | Email address | `email` in `src/config/site.ts` | Hidden |
@@ -30,6 +33,7 @@ npm run dev        # local site with live updates, http://localhost:5173
 npm run lint       # code checks
 npm run build      # production site in dist/
 npm run preview    # view the production build, http://localhost:4173
+npm run preview:unconfirmed    # same, including branches awaiting confirmation
 npm run images     # after adding or replacing a photo
 ```
 
@@ -43,7 +47,7 @@ npm run images     # after adding or replacing a photo
 | Page addresses, titles and search descriptions | `src/config/pages.ts` |
 | Menu categories, dishes, prices, favourites | `src/data/menu.ts` |
 | Home page banners and offers | `src/data/offers.ts` |
-| Branches | `src/data/branches.ts` |
+| Branches and corporate office | `src/data/branches.ts` |
 | Gallery | `src/data/gallery.ts` |
 | Colours, type sizes, spacing | top of `src/styles/index.css` |
 
@@ -62,6 +66,23 @@ npm run images     # after adding or replacing a photo
 ```
 
 (The price above only shows the format.) Each category has `side: 'hot'` or `side: 'cool'`, which decides its half of the home page.
+
+### Branches
+
+`src/data/branches.ts` feeds the Locations page, the home page section, the Contact page, the footer and the data search engines read.
+
+**A place is published only when it has `confirmed: true`.** To approve one:
+
+1. Run `npm run preview:unconfirmed`, open http://localhost:4173/locations/ and check the details with management.
+2. Set `confirmed: true` on that place, then push to `main`.
+
+The Locations page and its menu link appear once the first branch is confirmed. A normal build leaves unconfirmed places out of the website's files, but this source file can be read by anyone while the repository is public.
+
+- `google` holds the branch's own Google Maps listing. Its `placeId` makes Get Directions open that exact branch. Find an ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
+- `whatsapp` stays `null` until the number is confirmed to use WhatsApp. Then enter digits only, with the country code.
+- `position` places the marker on the map drawing, which covers Dubai to Ajman. A branch outside that area needs a new `src/data/coastline.json`.
+
+The coastline comes from OpenStreetMap. Its licence requires the credit shown under the map, so keep it.
 
 ### Banners and offers
 
@@ -156,6 +177,7 @@ assets/photos/     original photos (not published)
 public/            files published as they are: logo, generated images, CNAME, robots.txt
 scripts/           image conversion and static page generation
 src/config/        business details and page list
+src/lib/           ordering links, published branches and map links
 src/data/          menu, offers, branches, gallery, photo descriptions
 src/components/    small shared parts
 src/sections/      home page sections

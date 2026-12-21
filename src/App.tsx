@@ -5,6 +5,7 @@ import { About } from './pages/About'
 import { Contact } from './pages/Contact'
 import { Gallery } from './pages/Gallery'
 import { Home } from './pages/Home'
+import { Locations } from './pages/Locations'
 import { MenuPage } from './pages/MenuPage'
 import { NotFound } from './pages/NotFound'
 import { Offers } from './pages/Offers'
@@ -15,6 +16,7 @@ const views: Record<PageId, ComponentType> = {
   menu: MenuPage,
   about: About,
   offers: Offers,
+  locations: Locations,
   gallery: Gallery,
   contact: Contact,
   privacy: Privacy,

@@ -8,7 +8,7 @@ export function Logo({ className = '' }: { className?: string }) {
   return (
     <a href={pages.home.path} className={`flex items-center gap-3 ${className}`} aria-label={`${site.name}, home`}>
       <img src="/images/brand/hotncool-emblem.svg" alt="" width={519} height={548} className="h-13 w-auto lg:h-16" />
-      <img src="/images/brand/hotncool-wordmark.svg" alt="" width={518} height={99} className="h-6 w-auto max-[359px]:hidden lg:h-7" />
+      <img src="/images/brand/hotncool-wordmark.svg" alt="" width={518} height={99} className="h-6 w-auto max-[359px]:hidden lg:h-7 lg:max-xl:hidden" />
     </a>
   )
 }
@@ -34,7 +34,7 @@ export function Header({ path }: { path: string }) {
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7 xl:gap-10">
+          <ul className="flex items-center gap-6 whitespace-nowrap xl:gap-9">
             {navPages.map((page) => (
               <li key={page.path}>
                 <a
@@ -50,7 +50,7 @@ export function Header({ path }: { path: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <OrderButton className="btn hidden min-h-12 sm:inline-flex" />
+          <OrderButton className="btn hidden min-h-12 whitespace-nowrap sm:inline-flex" />
           <button
             type="button"
             className="grid size-12 place-items-center lg:hidden"

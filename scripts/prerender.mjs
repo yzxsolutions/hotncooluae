@@ -10,6 +10,7 @@ if (!font) throw new Error('Main font file not found in dist/assets')
 const preload = `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin>`
 
 for (const [id, page] of Object.entries(pages)) {
+  if (page.hidden) continue
   const html = template
     .replace('<html lang="en" dir="ltr">', `<html lang="${site.lang}" dir="${site.dir}">`)
     .replace('<!--head-->', () => `${preload}\n    ${headTags(id)}`)
@@ -21,7 +22,7 @@ for (const [id, page] of Object.entries(pages)) {
 
 const today = new Date().toISOString().slice(0, 10)
 const urls = Object.values(pages)
-  .filter((page) => page.path.endsWith('/'))
+  .filter((page) => page.path.endsWith('/') && !page.hidden)
   .map((page) => `  <url><loc>${site.url}${page.path}</loc><lastmod>${today}</lastmod></url>`)
 await writeFile(
   'dist/sitemap.xml',
@@ -29,6 +30,6 @@ await writeFile(
 )
 await rm('.ssr', { recursive: true, force: true })
 
-console.log(`\n${Object.keys(pages).length} pages written to dist/`)
+console.log(`\n${Object.values(pages).filter((page) => !page.hidden).length} pages written to dist/`)
 const missing = openQuestions()
 if (missing.length) console.log(`\nTo confirm before launch:\n${missing.map((line) => `  - ${line}`).join('\n')}\n`)

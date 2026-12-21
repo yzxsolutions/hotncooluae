@@ -1,6 +1,8 @@
+import { branches } from '../lib/locations'
+
 /** Every public page: its address, its place in the menu and its search listing. */
 export type PageId =
-  | 'home' | 'menu' | 'about' | 'offers' | 'gallery' | 'contact' | 'privacy' | 'notFound'
+  | 'home' | 'menu' | 'about' | 'offers' | 'locations' | 'gallery' | 'contact' | 'privacy' | 'notFound'
 
 export interface PageMeta {
   path: string
@@ -8,6 +10,8 @@ export interface PageMeta {
   description: string
   /** Label in the header navigation. Pages without one are not listed there. */
   nav?: string
+  /** Left out of the site: no file, no links, not in the sitemap */
+  hidden?: boolean
 }
 
 export const pages: Record<PageId, PageMeta> = {
@@ -39,6 +43,15 @@ export const pages: Record<PageId, PageMeta> = {
     description:
       'See the current specials at Hot N Cool UAE, including our Sunday Special with Chicken Dum Biriyani and Beef Dum Biriyani.',
   },
+  locations: {
+    path: '/locations/',
+    nav: 'Locations',
+    title: 'Our Locations in Dubai, Sharjah & Ajman | Hot N Cool UAE',
+    description:
+      'Find your nearest Hot N Cool restaurant in Dubai, Sharjah or Ajman. Addresses, phone numbers and directions for every branch.',
+    // The page appears once at least one branch is confirmed.
+    hidden: branches.length === 0,
+  },
   gallery: {
     path: '/gallery/',
     nav: 'Gallery',
@@ -65,10 +78,10 @@ export const pages: Record<PageId, PageMeta> = {
   },
 }
 
-export const navPages = Object.values(pages).filter((page) => page.nav)
+export const navPages = Object.values(pages).filter((page) => page.nav && !page.hidden)
 
 export function pageIdFromPath(pathname: string): PageId {
   const clean = pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')
-  const match = (Object.keys(pages) as PageId[]).find((id) => pages[id].path === clean)
+  const match = (Object.keys(pages) as PageId[]).find((id) => pages[id].path === clean && !pages[id].hidden)
   return match ?? 'notFound'
 }

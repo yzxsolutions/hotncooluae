@@ -3,8 +3,8 @@ import { ExploreMenu } from '../sections/ExploreMenu'
 import { Favourites } from '../sections/Favourites'
 import { GalleryPreview } from '../sections/GalleryPreview'
 import { Hero } from '../sections/Hero'
+import { OurLocations } from '../sections/OurLocations'
 import { Story } from '../sections/Story'
-import { VisitUs } from '../sections/VisitUs'
 
 export function Home() {
   return (
@@ -15,7 +15,7 @@ export function Home() {
       <Campaigns />
       <Story />
       <GalleryPreview />
-      <VisitUs />
+      <OurLocations />
     </>
   )
 }

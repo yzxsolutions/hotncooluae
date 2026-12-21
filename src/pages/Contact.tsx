@@ -1,3 +1,6 @@
+import { BranchDirectory } from '../components/BranchDirectory'
+import { CorporateOffice } from '../components/CorporateOffice'
+import { branches } from '../lib/locations'
 import { orderAction } from '../lib/ordering'
 import { pages } from '../config/pages'
 import { VisitUs } from '../sections/VisitUs'
@@ -8,6 +11,14 @@ export function Contact() {
   return (
     <>
       <VisitUs heading="h1" title="Contact us" />
+      {branches.length > 0 && (
+        <section aria-labelledby="branches-title" className="section-y">
+          <div className="wrap">
+            <h2 id="branches-title" className="display mb-10 text-title lg:mb-14">Our branches</h2>
+            <BranchDirectory />
+          </div>
+        </section>
+      )}
       <section className="md:grid md:grid-cols-2">
         <div className="settle min-h-80 overflow-hidden bg-navy-deep">
           <Photo name="chai" sizes="(width >= 48rem) 50vw, 100vw" focus="50% 60%" className="size-full object-cover md:max-h-[44rem]" />
@@ -21,6 +32,7 @@ export function Contact() {
           </ol>
         </div>
       </section>
+      <CorporateOffice />
     </>
   )
 }
