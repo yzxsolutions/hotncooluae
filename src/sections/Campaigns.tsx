@@ -39,7 +39,7 @@ export function WidePoster({ offer, flip, heading: Heading = 'h2' }: { offer: Of
         </div>
       </div>
       <div className="settle relative min-h-96 overflow-hidden">
-        <Photo name={offer.photo} sizes="(width >= 64rem) 34vw, (width >= 48rem) 50vw, 100vw" className="absolute inset-0 size-full object-cover" />
+        <Photo name={offer.photo} sizes="(width >= 48rem) 50vw, 100vw" className="absolute inset-0 size-full object-cover" />
       </div>
     </article>
   )

@@ -17,7 +17,7 @@ The site is complete, but these facts were not supplied. Nothing has been invent
 | Online ordering link | `orderUrl` in `src/config/site.ts` | Order buttons call 06 522 2866 |
 | Social profiles. The logo artwork shows the handle `hotncool.uae` | `social` in `src/config/site.ts` | Links are hidden |
 | Email address | `email` in `src/config/site.ts` | Hidden |
-| Offer wording and days, including Sunday Special and combos | `src/data/offers.ts` | Shown as written |
+| Offer wording and days, including combos | `src/data/offers.ts` | Shown as written |
 | Restaurant photographs | See [Replacing photos](#replacing-photos) | Licensed stand-in food photos |
 | Privacy Policy wording | `src/pages/Privacy.tsx` | Describes the site as built; have the owner approve it |
 
@@ -98,7 +98,7 @@ To add a photo, save it in `assets/photos/gallery/`, run `npm run images`, descr
 
 Replace these first:
 
-- `biriyani-kerala`: shown for Beef Dum Biriyani and Sunday Special. It is Kerala biriyani, but the meat is not visible.
+- `biriyani-kerala`: shown for Beef Dum Biriyani. It is Kerala biriyani, but the meat is not visible.
 - `biriyani-claypot` and `biriyani-claypot-tall`: the main banner and the Biriyani category.
 - Add interior, dining-area and kitchen photos to the gallery with `group: 'Restaurant'`.
 

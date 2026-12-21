@@ -39,9 +39,9 @@ export const pages: Record<PageId, PageMeta> = {
   offers: {
     path: '/offers/',
     nav: 'Offers',
-    title: 'Offers & Sunday Biriyani Specials | Hot N Cool UAE',
+    title: 'Offers & Specials | Hot N Cool UAE',
     description:
-      'See the current specials at Hot N Cool UAE, including our Sunday Special with Chicken Dum Biriyani and Beef Dum Biriyani.',
+      'See the current specials at Hot N Cool UAE, including combos with something crispy, a side and a cold drink. Call to hear what is on today.',
   },
   locations: {
     path: '/locations/',

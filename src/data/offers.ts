@@ -71,17 +71,6 @@ export interface Offer {
 // TO CONFIRM: check wording, days and dishes with the restaurant.
 export const offers: Offer[] = [
   {
-    id: 'sunday-special',
-    active: true,
-    title: 'Sunday Special',
-    when: 'Every Sunday',
-    text: 'Kerala-style dum biriyani, sealed and slow-cooked so the rice takes on everything in the pot.',
-    dishes: ['Chicken Dum Biriyani', 'Beef Dum Biriyani'],
-    photo: 'biriyani-kerala',
-    tone: 'cool',
-    onHome: true,
-  },
-  {
     id: 'combo',
     active: true,
     title: 'Make it a combo',
