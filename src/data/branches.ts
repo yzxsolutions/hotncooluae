@@ -50,12 +50,12 @@ const phone = (display: string, type: PhoneNumber['type'] = 'Phone'): PhoneNumbe
 export const allBranches: Branch[] = [
   {
     id: 'gold-souk-extension',
-    confirmed: false,
+    confirmed: true,
     name: 'Gold Souk Extension',
     emirate: 'Dubai',
     street: 'Opposite RAK Bank, Gold Souk Extension',
     area: 'Deira',
-    // The landline is not on the branch's Google listing: check it with management.
+    // The landline is not on the branch's Google listing. Approved by management, December 2026.
     phones: [phone('+971 4 223 3394'), phone('+971 56 393 3394', 'Mobile')],
     whatsapp: null,
     google: { name: 'HOT N COOL RESTAURANT - GOLD SOUK EXTENSION', placeId: 'ChIJXVMTM4xDXz4RtNja3R3-g6g' },
@@ -63,7 +63,7 @@ export const allBranches: Branch[] = [
   },
   {
     id: 'baniyas',
-    confirmed: false,
+    confirmed: true,
     name: 'Baniyas',
     emirate: 'Dubai',
     street: 'Baniyas Square Road, Al Rigga',
@@ -75,7 +75,7 @@ export const allBranches: Branch[] = [
   },
   {
     id: 'muweilah',
-    confirmed: false,
+    confirmed: true,
     name: 'Muweilah',
     emirate: 'Sharjah',
     street: 'Muwaileh Commercial',
@@ -86,7 +86,7 @@ export const allBranches: Branch[] = [
   },
   {
     id: 'al-taawun',
-    confirmed: false,
+    confirmed: true,
     name: 'Al Taawun',
     emirate: 'Sharjah',
     street: 'Al Taawun Street',
@@ -98,7 +98,7 @@ export const allBranches: Branch[] = [
   },
   {
     id: 'al-jurf',
-    confirmed: false,
+    confirmed: true,
     name: 'Al Jurf',
     emirate: 'Ajman',
     street: 'Al Hamidiya 1',
@@ -112,7 +112,7 @@ export const allBranches: Branch[] = [
 
 export const corporateOffice: Place = {
   id: 'corporate-office',
-  confirmed: false,
+  confirmed: true,
   name: 'Corporate office',
   emirate: 'Dubai',
   street: 'Room No. 4, Al Sabkha Road, Al Daghaya',

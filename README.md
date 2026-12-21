@@ -11,8 +11,6 @@ The site is complete, but these facts were not supplied. Nothing has been invent
 | --- | --- | --- |
 | Dishes, descriptions and categories. The current menu is a **draft** based on the project brief | `src/data/menu.ts`, then `menuVerified: true` in `src/config/site.ts` | The menu page asks visitors to call for today's dishes and prices |
 | Prices (AED) | `price` on each dish in `src/data/menu.ts` | Prices are hidden |
-| Five branches and the corporate office: names, addresses, phone numbers. See [Branches](#branches) | `confirmed: true` on each place in `src/data/branches.ts` | The Locations page is not published, and visitors are asked to call |
-| Gold Souk Extension landline, +971 4 223 3394: not on the branch's Google listing | `src/data/branches.ts` | Not published |
 | Which branch numbers use WhatsApp | `whatsapp` on each branch in `src/data/branches.ts` | No WhatsApp button on that branch |
 | Opening hours | Not supplied, and the site has no field for them yet | Visitors are asked to call |
 | Main WhatsApp number | `whatsapp` in `src/config/site.ts` | WhatsApp buttons are hidden |
@@ -76,7 +74,7 @@ npm run images     # after adding or replacing a photo
 1. Run `npm run preview:unconfirmed`, open http://localhost:4173/locations/ and check the details with management.
 2. Set `confirmed: true` on that place, then push to `main`.
 
-The Locations page and its menu link appear once the first branch is confirmed. A normal build leaves unconfirmed places out of the website's files, but this source file can be read by anyone while the repository is public.
+All five branches and the corporate office were approved in December 2026. If no branch is confirmed, the Locations page and its menu link disappear. A normal build leaves unconfirmed places out of the website's files, but this source file can be read by anyone while the repository is public.
 
 - `google` holds the branch's own Google Maps listing. Its `placeId` makes Get Directions open that exact branch. Find an ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
 - `whatsapp` stays `null` until the number is confirmed to use WhatsApp. Then enter digits only, with the country code.
