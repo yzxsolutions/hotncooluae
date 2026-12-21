@@ -1,5 +1,6 @@
-/** Shows nothing until a confirmed price exists. */
-export function Price({ value }: { value?: number }) {
+/** Shows nothing until a confirmed price exists. Two prices read as on the printed menu: AED 12 / 15. */
+export function Price({ value }: { value?: number | number[] }) {
   if (value === undefined) return null
-  return <span className="whitespace-nowrap font-semibold tabular-nums">AED {value.toFixed(2).replace(/\.00$/, '')}</span>
+  const amounts = [value].flat().map((amount) => amount.toFixed(2).replace(/\.00$/, ''))
+  return <span className="whitespace-nowrap font-semibold tabular-nums">AED {amounts.join(' / ')}</span>
 }

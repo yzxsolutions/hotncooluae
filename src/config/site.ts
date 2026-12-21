@@ -53,10 +53,10 @@ export const site: SiteConfig = {
   email: null,
 
   // Set to true once src/data/menu.ts matches the menu in the restaurant.
-  menuVerified: false,
+  menuVerified: true,
 
-  // Kinds of food, for search engines. TO CONFIRM: taken from the dishes on the menu.
-  cuisines: ['Kerala', 'Middle Eastern', 'Fast food'],
+  // Kinds of food, for search engines, taken from the menu.
+  cuisines: ['Indian', 'Kerala', 'Middle Eastern', 'Fast food'],
 
   // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. While this is null
   // nothing is measured and no consent banner is shown.

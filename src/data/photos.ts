@@ -19,7 +19,6 @@ const pexels = (slug: string): Credit => ({
 export const photos: Record<PhotoName, Photo> = {
   'biriyani-claypot': { alt: 'Kerala chicken biriyani steaming in a clay pot, with pickle, raita and spices around it', temporary: true, credit: pexels('traditional-kerala-chicken-biryani-in-clay-pot-34159106') },
   'biriyani-claypot-tall': { alt: 'Clay pot of Kerala chicken biriyani on a woven mat', temporary: true, credit: pexels('traditional-kerala-chicken-biryani-in-clay-pot-34159109') },
-  'biriyani-kerala': { alt: 'Kerala biriyani topped with fried onions and coriander, with raita and gravy on the side', temporary: true, credit: { author: 'Leeza George Thachil', source: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:South_Indian_Biriyani_-_Kerala_-_IMG_2392.jpg', licence: 'CC BY-SA 4.0 (cropped and resized)' } },
   'biriyani-leaf': { alt: 'Chicken biriyani served on a banana leaf with boiled egg, gravy and beetroot raita', temporary: true, credit: pexels('close-up-photo-of-delicious-biryani-12392831') },
   'biriyani-platter': { alt: 'Biriyani on a banana leaf with raita, egg, onion and fried chicken', temporary: true, credit: pexels('close-up-photo-of-cooked-food-10219670') },
   'burger-crispy': { alt: 'Double crispy chicken burger with pickles, slaw and sauce', temporary: true, credit: pexels('close-up-of-chicken-hamburger-6896379') },
@@ -38,8 +37,8 @@ export const photos: Record<PhotoName, Photo> = {
   'juices-plate': { alt: 'Five glasses of fresh fruit juice in green, orange, yellow and red', temporary: true, credit: pexels('vibrant-assortment-of-fresh-fruit-juices-31823004') },
   milkshake: { alt: 'Tall chocolate milkshake with a strawberry on the rim', temporary: true, credit: pexels('chocolate-milkshake-3727250') },
   chai: { alt: 'Glass of milky tea on a dark wooden table', temporary: true, credit: pexels('authentic-indian-masala-chai-glass-close-up-37186989') },
-  dessert: { alt: 'Warm chocolate cake with two scoops of vanilla ice cream', temporary: true, credit: pexels('dessert-on-a-plate-4662035') },
-  brownie: { alt: 'Chocolate brownie with vanilla ice cream and chocolate sauce', temporary: true, credit: pexels('delicious-fudge-brownie-with-ice-cream-dessert-33674421') },
+  crepe: { alt: 'Folded crepe with strawberries, chocolate sauce and cream', temporary: true, credit: pexels('close-up-of-a-crepe-with-strawberries-chocolate-and-whipped-cream-23833880') },
+  pizza: { alt: 'Pizza topped with olives, peppers, onion and melted cheese', temporary: true, credit: pexels('pizza-served-in-a-restaurant-20300404') },
 }
 
 export { manifest }

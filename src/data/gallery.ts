@@ -22,7 +22,7 @@ export const gallery: GalleryItem[] = [
   { photo: 'combo-burger-wings', caption: 'Burger, chicken and fries', group: 'Food', shape: 'wide', onHome: true },
   { photo: 'juices-row', caption: 'Fresh juices', group: 'Drinks', shape: 'square', onHome: true },
   { photo: 'grill-hands', caption: 'Turning the marinade', group: 'Grill', shape: 'tall' },
-  { photo: 'dessert', caption: 'Warm chocolate cake', group: 'Food', shape: 'wide' },
+  { photo: 'crepe', caption: 'Strawberry and chocolate crepe', group: 'Food', shape: 'wide' },
   { photo: 'chai', caption: 'Tea, strong and milky', group: 'Drinks', shape: 'tall' },
   { photo: 'shawarma', caption: 'Chicken shawarma', group: 'Food', shape: 'wide' },
   { photo: 'club-sandwich', caption: 'Club sandwich', group: 'Food', shape: 'tall' },
@@ -30,5 +30,5 @@ export const gallery: GalleryItem[] = [
   { photo: 'kitchen-flame', caption: 'High flame', group: 'Grill', shape: 'tall' },
   { photo: 'burger-crispy', caption: 'Crispy chicken burger', group: 'Food', shape: 'wide' },
   { photo: 'fried-chicken', caption: 'Crispy fried chicken', group: 'Food', shape: 'tall' },
-  { photo: 'brownie', caption: 'Brownie and ice cream', group: 'Food', shape: 'wide' },
+  { photo: 'pizza', caption: 'Pizza, straight from the oven', group: 'Food', shape: 'wide' },
 ]

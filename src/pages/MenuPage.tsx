@@ -10,7 +10,7 @@ const ALL = 'all'
 const sideText = { hot: 'text-red', cool: 'text-navy' }
 
 function matches(item: MenuItem, category: MenuCategory, words: string[]) {
-  const text = `${item.name} ${item.description} ${category.name}`.toLowerCase()
+  const text = `${item.name} ${item.description ?? ''} ${category.name}`.toLowerCase()
   return words.every((word) => text.includes(word))
 }
 
@@ -66,7 +66,7 @@ export function MenuPage() {
           <h1 className="display text-hero">Our menu</h1>
           <p className="mt-5 max-w-lg text-lead text-ink-soft">
             {site.menuVerified
-              ? 'Hot plates, cold glasses, all made to order.'
+              ? 'A selection from our full menu. Ask your branch for the rest.'
               : 'Hot plates, cold glasses, all made to order. The selection changes, so call for today’s dishes and prices.'}
           </p>
         </div>
@@ -93,7 +93,7 @@ export function MenuPage() {
       </div>
 
       <div className="sticky top-(--header-h) z-10 border-y border-navy/20 bg-paper">
-        <div ref={tabs} role="group" aria-label="Filter by category" className="scroller wrap relative gap-6 lg:gap-8">
+        <div ref={tabs} role="group" aria-label="Filter by category" className="scroller wrap relative gap-6">
           {[{ id: ALL, name: 'All' }, ...menu].map((category) => (
             <button
               key={category.id}
@@ -114,6 +114,12 @@ export function MenuPage() {
         </p>
 
         {results.map((category, i) => <Category key={category.id} category={category} first={i === 0} />)}
+
+        {count > 0 && (
+          <p className="wrap pb-14 text-[0.9375rem] text-ink-soft">
+            Prices are in AED. Two prices are for two sizes or options. Takeaway and delivery charges are extra.
+          </p>
+        )}
 
         {count === 0 && (
           <div className="wrap pt-6 pb-24">
@@ -158,7 +164,7 @@ function Dish({ item }: { item: MenuItem }) {
     <li className="rule flex items-center justify-between gap-5 border-t py-5">
       <div className={soldOut ? 'opacity-70' : ''}>
         <h3 className="dish text-item">{item.name}</h3>
-        <p className="mt-1 max-w-xl text-[0.9375rem] leading-normal text-ink-soft">{item.description}</p>
+        {item.description && <p className="mt-1 max-w-xl text-[0.9375rem] leading-normal text-ink-soft">{item.description}</p>}
         {item.availability === 'sundays' && <p className="mt-1 text-sm font-semibold">Sundays only</p>}
         {soldOut && <p className="mt-1 text-sm font-semibold">Sold out today</p>}
       </div>

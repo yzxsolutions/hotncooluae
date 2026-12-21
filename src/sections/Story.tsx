@@ -34,7 +34,7 @@ export function Story() {
 
 const values = [
   { Icon: Flame, title: 'Freshly Prepared', text: 'Cooked when you order it, and sent out hot.' },
-  { Icon: Wheat, title: 'Authentic Flavours', text: 'Dum biriyani, grilled chicken and shawarma made the way they should be.' },
+  { Icon: Wheat, title: 'Authentic Flavours', text: 'Biriyani, charcoal-grilled chicken and shawarma made the way they should be.' },
   { Icon: Leaf, title: 'Quality Ingredients', text: 'Fresh fruit in the juice, whole spices in the pot.' },
   { Icon: Handshake, title: 'Friendly Service', text: 'Tell us how you like it. We are listening.' },
 ]

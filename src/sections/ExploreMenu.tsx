@@ -10,7 +10,7 @@ export function ExploreMenu() {
         <h2 id="explore-title" className="text-lead max-w-md">
           Explore our menu. It comes in two temperatures.
         </h2>
-        <a href={pages.menu.path} className="link font-semibold">See the full menu</a>
+        <a href={pages.menu.path} className="link font-semibold">See the menu</a>
       </div>
       <Half side="hot" word="Hot" text="From the pot, the grill and the fryer, straight to the table." />
       <Half side="cool" word="Cool" text="Blended, poured and served cold, whatever the weather is doing." />

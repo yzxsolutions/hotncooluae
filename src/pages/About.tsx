@@ -39,7 +39,7 @@ export function About() {
         </div>
         <div className="flex flex-col justify-center px-(--gutter) py-16 lg:py-28">
           <h2 className="display text-title">How we cook</h2>
-          <p className="mt-6 max-w-lg text-lead">To order, over high heat. Biriyani is cooked on dum: sealed, over a low flame, so the steam does the work.</p>
+          <p className="mt-6 max-w-lg text-lead">To order, over high heat. The chicken goes over charcoal, so the smoke does some of the work.</p>
           <p className="mt-4 max-w-lg text-lead">Everything else is about timing. Fried chicken should crackle. Juice should be cold. Neither should wait.</p>
         </div>
       </section>

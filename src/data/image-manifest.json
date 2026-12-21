@@ -22,17 +22,6 @@
       1600
     ]
   },
-  "biriyani-kerala": {
-    "folder": "banners",
-    "width": 2795,
-    "height": 3696,
-    "widths": [
-      400,
-      720,
-      1080,
-      1600
-    ]
-  },
   "biriyani-leaf": {
     "folder": "menu",
     "width": 2400,
@@ -53,18 +42,6 @@
       720,
       1080,
       1600
-    ]
-  },
-  "brownie": {
-    "folder": "gallery",
-    "width": 2400,
-    "height": 1350,
-    "widths": [
-      400,
-      720,
-      1080,
-      1600,
-      2200
     ]
   },
   "burger-crispy": {
@@ -125,16 +102,15 @@
       2200
     ]
   },
-  "dessert": {
+  "crepe": {
     "folder": "menu",
-    "width": 2400,
-    "height": 1600,
+    "width": 1800,
+    "height": 2400,
     "widths": [
       400,
       720,
       1080,
-      1600,
-      2200
+      1600
     ]
   },
   "fried-chicken": {
@@ -232,6 +208,18 @@
     "folder": "menu",
     "width": 2400,
     "height": 1600,
+    "widths": [
+      400,
+      720,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "pizza": {
+    "folder": "menu",
+    "width": 2400,
+    "height": 1683,
     "widths": [
       400,
       720,

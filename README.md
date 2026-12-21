@@ -9,10 +9,7 @@ The site is complete, but these facts were not supplied. Nothing has been invent
 
 | To confirm | Where to add it | Until then |
 | --- | --- | --- |
-| Dishes, descriptions and categories. The current menu is a **draft** based on the project brief | `src/data/menu.ts`, then `menuVerified: true` in `src/config/site.ts` | The menu page asks visitors to call for today's dishes and prices |
-| Prices (AED) | `price` on each dish in `src/data/menu.ts` | Prices are hidden |
-| Which branch numbers use WhatsApp | `whatsapp` on each branch in `src/data/branches.ts` | No WhatsApp button on that branch |
-| Opening hours | `hours` on each branch in `src/data/branches.ts` | Visitors are asked to call |
+| Which other branch numbers use WhatsApp (Al Jurf is confirmed) | `whatsapp` on each branch in `src/data/branches.ts` | No WhatsApp button on that branch |
 | Google Analytics measurement ID | `analyticsId` in `src/config/site.ts` | Nothing is measured and no consent banner is shown |
 | Main WhatsApp number | `whatsapp` in `src/config/site.ts` | WhatsApp buttons are hidden |
 | Online ordering link | `orderUrl` in `src/config/site.ts` | Order buttons call 06 522 2866 |
@@ -54,12 +51,14 @@ npm run maps       # after adding or moving a branch
 
 ### Menu items
 
+The website shows a selection from the printed menu (491 items, December 2026). Keep names and prices the same as the printed one.
+
 ```ts
 {
   id: 'chicken-shawarma',              // unique, no spaces
   name: 'Chicken Shawarma',
   description: 'Shaved chicken, garlic sauce and pickles.',
-  price: 8,                            // optional, AED
+  price: 8,                            // optional, AED. Several prices: [12, 15]
   availability: 'sold-out',            // optional: 'available', 'sold-out' or 'sundays'
   featured: true,                      // optional: show under Customer Favourites
   photo: 'shawarma',                   // needed when featured
@@ -105,11 +104,10 @@ To add a photo, save it in `assets/photos/gallery/`, run `npm run images`, descr
 
 Replace these first:
 
-- `biriyani-kerala`: shown for Beef Dum Biriyani. It is Kerala biriyani, but the meat is not visible.
 - `biriyani-claypot` and `biriyani-claypot-tall`: the main banner and the Biriyani category.
 - Add interior, dining-area and kitchen photos to the gallery with `group: 'Restaurant'`.
 
-Most stand-ins are from Pexels (free for commercial use, no credit required). `biriyani-kerala` is **CC BY-SA 4.0**, which requires the credit shown at the bottom of the Gallery page. Keep that credit while the photo is in use.
+Most stand-ins are from Pexels (free for commercial use, no credit required). 
 
 ### Logo
 

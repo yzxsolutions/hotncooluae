@@ -35,7 +35,7 @@ export function Favourites() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h3 className={`dish text-item transition-colors ${i === active ? 'lg:text-red' : ''}`}>{item.name}</h3>
-                  <p className="mt-1.5 max-w-md text-[0.9375rem] leading-normal text-ink-soft">{item.description}</p>
+                  {item.description && <p className="mt-1.5 max-w-md text-[0.9375rem] leading-normal text-ink-soft">{item.description}</p>}
                   <Price value={item.price} />
                 </div>
                 <OrderButton

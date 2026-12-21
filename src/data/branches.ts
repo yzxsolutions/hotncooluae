@@ -62,6 +62,9 @@ const phone = (display: string, type: PhoneNumber['type'] = 'Phone'): PhoneNumbe
   type,
 })
 
+const everyDay: Day[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+const open24Hours: OpeningHours[] = [{ days: everyDay, opens: '00:00', closes: '23:59' }]
+
 export const allBranches: Branch[] = [
   {
     id: 'gold-souk-extension',
@@ -75,7 +78,7 @@ export const allBranches: Branch[] = [
     whatsapp: null,
     google: { name: 'HOT N COOL RESTAURANT - GOLD SOUK EXTENSION', placeId: 'ChIJXVMTM4xDXz4RtNja3R3-g6g' },
     position: { lat: 25.2729784, lng: 55.2975296 },
-    hours: null,
+    hours: open24Hours,
     about: 'Opposite RAK Bank on the Gold Souk Extension, a short walk from the Deira Gold Souk. A good place to stop for a juice or a shawarma between shops.',
     description: 'Hot N Cool Gold Souk Extension is opposite RAK Bank in Deira, Dubai, near the Gold Souk. Address, phone numbers, street map and directions.',
     nearby: [
@@ -96,7 +99,7 @@ export const allBranches: Branch[] = [
     whatsapp: null,
     google: { name: 'HOT N COOL Baniyas Br', placeId: 'ChIJZSdJM_lDXz4RQWoLtZTSCWw' },
     position: { lat: 25.2688292, lng: 55.3050608 },
-    hours: null,
+    hours: open24Hours,
     about: 'On Baniyas Square Road in Al Rigga, close to both the Baniyas Square metro station and the abra station at Al Sabkha.',
     description: 'Find Hot N Cool Baniyas on Baniyas Square Road, Al Rigga, Deira, close to Baniyas Square metro station. Phone number, street map and directions.',
     nearby: [
@@ -115,7 +118,7 @@ export const allBranches: Branch[] = [
     whatsapp: null,
     google: { name: 'Hot N Cool Restaurant Muweilah', placeId: 'ChIJv7c3JABfXz4Rka19EZ20YQw' },
     position: { lat: 25.3097974, lng: 55.4545537 },
-    hours: null,
+    hours: [{ days: everyDay, opens: '10:00', closes: '02:00' }],
     about: 'In Muwaileh Commercial, a couple of minutes from Sharjah Coop and Muwaileh Park. This is also where our main order line rings.',
     description: 'Hot N Cool Muweilah is in Muwaileh Commercial, Sharjah, near Muwaileh Park. Call +971 6 522 2866 to order, or get directions to the restaurant.',
     nearby: [
@@ -132,11 +135,12 @@ export const allBranches: Branch[] = [
     emirate: 'Sharjah',
     street: 'Al Taawun Street',
     area: 'Al Khalidiya District',
-    phones: [phone('+971 54 588 8322', 'Mobile')],
+    // The mobile matches the Google listing; the landline is from the printed menu.
+    phones: [phone('+971 54 588 8322', 'Mobile'), phone('+971 6 555 6663')],
     whatsapp: null,
     google: { name: 'Hot N Cool Al Taawun', placeId: 'ChIJQ-ldAABbXz4RVfQS0dfxoCM' },
     position: { lat: 25.3060491, lng: 55.3648361 },
-    hours: null,
+    hours: open24Hours,
     about: 'On Al Taawun Street in Al Khalidiya District, with Al Arab Mall and Ansar Mall both nearby.',
     description: 'Hot N Cool Al Taawun is on Al Taawun Street, Al Khalidiya District, Sharjah, near Al Arab Mall and Ansar Mall. Phone number and directions.',
     nearby: [
@@ -150,15 +154,15 @@ export const allBranches: Branch[] = [
     confirmed: true,
     name: 'Al Jurf',
     emirate: 'Ajman',
-    street: 'Al Hamidiya 1',
+    street: 'Opposite Ajman Court, Al Hamidiya 1',
     area: 'Al Jurf',
-    phones: [phone('+971 6 556 7777')],
-    whatsapp: null,
+    phones: [phone('+971 6 556 7777'), phone('+971 56 525 4055', 'Mobile')],
+    whatsapp: '971565254055',
     google: { name: 'HOT N COOL - Jurf, Ajman', placeId: 'ChIJX86CwrD39T4Rb6OINKtlWXc' },
     position: { lat: 25.4079345, lng: 55.508501 },
-    hours: null,
-    about: 'In Al Hamidiya 1, just off Sheikh Ammar Bin Humaid Street and close to Ajman University.',
-    description: 'Hot N Cool Al Jurf is in Al Hamidiya 1, Ajman, just off Sheikh Ammar Bin Humaid Street near Ajman University. Phone number, map and directions.',
+    hours: open24Hours,
+    about: 'Opposite Ajman Court, just off Sheikh Ammar Bin Humaid Street and close to Ajman University. Open day and night.',
+    description: 'Hot N Cool Al Jurf is opposite Ajman Court in Ajman, near Ajman University, and open 24 hours. Phone, WhatsApp, street map and directions.',
     nearby: [
       { name: 'Hani Mall', lat: 25.40505, lng: 55.50783 },
       { name: 'Ajman University', lat: 25.41253, lng: 55.50663 },

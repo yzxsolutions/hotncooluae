@@ -28,7 +28,7 @@ export const pages: Record<PageId, PageMeta> = {
     nav: 'Menu',
     title: 'Hot N Cool Menu | Biriyani, Shawarma, Burgers & Juices',
     description:
-      'Browse the Hot N Cool menu: chicken and beef dum biriyani, shawarma, grilled and fried chicken, burgers, sandwiches, wraps, fresh juices, milkshakes, tea and desserts.',
+      'Browse the Hot N Cool menu: biriyani, shawarma, burgers, charcoal grill, broasted chicken, pizza, fresh juices, shakes, falooda and karak tea, with prices in AED.',
   },
   about: {
     path: '/about/',
