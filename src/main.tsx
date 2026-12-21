@@ -1,6 +1,7 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
-import { pageIdFromPath, pages } from './config/pages'
+import { routeFromPath } from './config/pages'
+import { site } from './config/site'
 import './styles/index.css'
 
 const root = document.getElementById('root')!
@@ -10,6 +11,9 @@ if (root.firstElementChild) {
   hydrateRoot(root, app)
 } else {
   // Development server only: built pages already contain their HTML.
-  document.title = pages[pageIdFromPath(window.location.pathname)].title
+  document.title = routeFromPath(window.location.pathname).title
   createRoot(root).render(app)
 }
+
+// Off, and never downloaded, until a measurement ID is set in src/config/site.ts.
+if (site.analyticsId) void import('./lib/analytics').then(({ startAnalytics }) => startAnalytics())

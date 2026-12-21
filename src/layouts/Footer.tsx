@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { navPages, pages } from '../config/pages'
 import { site } from '../config/site'
-import { branchesByEmirate, office } from '../lib/locations'
+import { branchesByEmirate, branchPath, office } from '../lib/locations'
 import { whatsappLink } from '../lib/ordering'
 
 const buildYear = new Date().getFullYear()
@@ -59,7 +59,7 @@ export function Footer() {
                 <ul className="mt-2 space-y-2">
                   {group.branches.map((branch) => (
                     <li key={branch.id}>
-                      <a href={`${pages.locations.path}#${branch.id}`} className="inline-block pt-1 hover:underline hover:underline-offset-4">{branch.name}</a>
+                      <a href={branchPath(branch)} className="inline-block pt-1 hover:underline hover:underline-offset-4">{branch.name}</a>
                       <a href={`tel:${branch.phones[0].tel}`} className="block w-fit py-1 text-[0.9375rem] tabular-nums text-(--muted) hover:underline hover:underline-offset-4">{branch.phones[0].display}</a>
                     </li>
                   ))}

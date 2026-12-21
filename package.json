@@ -11,12 +11,13 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "check": "node scripts/check.mjs",
     "preview": "vite preview",
     "preview:unconfirmed": "VITE_SHOW_UNCONFIRMED=true npm run build && vite preview",
-    "images": "node scripts/images.mjs"
+    "images": "node scripts/images.mjs",
+    "maps": "node scripts/maps.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

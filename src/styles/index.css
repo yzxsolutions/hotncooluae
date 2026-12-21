@@ -1,5 +1,14 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/archivo/wdth.css';
+
+/* Archivo, trimmed to Western European letters, weights 400 to 800 and widths
+   66% to 100%. That is all the site uses, and nearly halves the download. */
+@font-face {
+  font-family: 'Archivo Variable';
+  src: url('./archivo-latin.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400 800;
+  font-stretch: 66% 100%;
+}
 
 /* Narrow local fallback so headlines keep their shape while Archivo loads. */
 @font-face {

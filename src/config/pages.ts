@@ -1,4 +1,5 @@
-import { branches } from '../lib/locations'
+import type { Branch } from '../data/branches'
+import { branches, branchPath, branchTitle } from '../lib/locations'
 
 /** Every public page: its address, its place in the menu and its search listing. */
 export type PageId =
@@ -18,21 +19,21 @@ export const pages: Record<PageId, PageMeta> = {
   home: {
     path: '/',
     nav: 'Home',
-    title: 'Hot N Cool UAE | Restaurant, Biriyani, Burgers & Fresh Juices',
+    title: 'Hot N Cool UAE | Restaurant in Dubai, Sharjah & Ajman',
     description:
-      "Explore Hot N Cool UAE's delicious menu featuring biriyani, burgers, shawarma, sandwiches, fresh juices and more. Discover our latest specials and ordering options.",
+      'Hot N Cool serves Kerala-style biriyani, shawarma, burgers, grilled chicken and fresh juices in Dubai, Sharjah and Ajman. See the menu and find your nearest branch.',
   },
   menu: {
     path: '/menu/',
     nav: 'Menu',
-    title: 'Our Menu | Biriyani, Shawarma, Burgers & Juices | Hot N Cool UAE',
+    title: 'Hot N Cool Menu | Biriyani, Shawarma, Burgers & Juices',
     description:
-      'Browse the Hot N Cool UAE menu: dum biriyani, shawarma, grilled and fried chicken, burgers, sandwiches, wraps, fresh juices, milkshakes, tea and desserts.',
+      'Browse the Hot N Cool menu: chicken and beef dum biriyani, shawarma, grilled and fried chicken, burgers, sandwiches, wraps, fresh juices, milkshakes, tea and desserts.',
   },
   about: {
     path: '/about/',
     nav: 'About Us',
-    title: 'About Us | Hot N Cool UAE',
+    title: 'About Hot N Cool | Hot Meals & Fresh Juices in the UAE',
     description:
       'Hot N Cool is a UAE restaurant and cafeteria serving hot meals and cold drinks under one roof. Read about what we cook and how we like to serve it.',
   },
@@ -46,7 +47,7 @@ export const pages: Record<PageId, PageMeta> = {
   locations: {
     path: '/locations/',
     nav: 'Locations',
-    title: 'Our Locations in Dubai, Sharjah & Ajman | Hot N Cool UAE',
+    title: 'Hot N Cool Locations | Dubai, Sharjah & Ajman',
     description:
       'Find your nearest Hot N Cool restaurant in Dubai, Sharjah or Ajman. Addresses, phone numbers and directions for every branch.',
     // The page appears once at least one branch is confirmed.
@@ -62,9 +63,9 @@ export const pages: Record<PageId, PageMeta> = {
   contact: {
     path: '/contact/',
     nav: 'Contact',
-    title: 'Contact & Ordering | Hot N Cool UAE',
+    title: 'Contact Hot N Cool | Phone Numbers & Ordering',
     description:
-      'Call Hot N Cool UAE on +971 6 522 2866 to order, ask about today’s menu, or get directions to the restaurant.',
+      'Call Hot N Cool UAE on +971 6 522 2866 to order, ask about today’s menu, or find the phone number of your nearest branch.',
   },
   privacy: {
     path: '/privacy-policy/',
@@ -80,8 +81,25 @@ export const pages: Record<PageId, PageMeta> = {
 
 export const navPages = Object.values(pages).filter((page) => page.nav && !page.hidden)
 
-export function pageIdFromPath(pathname: string): PageId {
+/** One page of the website. Branches have a page each, built from src/data/branches.ts. */
+export interface Route extends PageMeta {
+  id: PageId | 'branch'
+  branch?: Branch
+}
+
+/** Every page that gets published. */
+export const routes: Route[] = [
+  ...(Object.keys(pages) as PageId[]).filter((id) => !pages[id].hidden).map((id) => ({ id, ...pages[id] })),
+  ...branches.map((branch) => ({
+    id: 'branch' as const,
+    branch,
+    path: branchPath(branch),
+    title: `${branchTitle(branch)}, ${branch.emirate} | Phone & Directions`,
+    description: branch.description,
+  })),
+]
+
+export function routeFromPath(pathname: string): Route {
   const clean = pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')
-  const match = (Object.keys(pages) as PageId[]).find((id) => pages[id].path === clean && !pages[id].hidden)
-  return match ?? 'notFound'
+  return routes.find((route) => route.path === clean) ?? { id: 'notFound', ...pages.notFound }
 }

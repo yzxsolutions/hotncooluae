@@ -3,7 +3,7 @@ import { BranchActions, PhoneNumbers } from '../components/BranchActions'
 import { CoastMap } from '../components/CoastMap'
 import { CorporateOffice } from '../components/CorporateOffice'
 import type { Branch, Emirate } from '../data/branches'
-import { branches, branchesByEmirate } from '../lib/locations'
+import { branches, branchesByEmirate, branchPath } from '../lib/locations'
 
 const filters: (Emirate | null)[] = [null, ...branchesByEmirate.map((group) => group.emirate)]
 
@@ -93,14 +93,19 @@ function BranchEntry({ branch, onPoint }: { branch: Branch; onPoint: (id: string
     >
       <div className="grid gap-x-8 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <h3 className="dish text-heading">{branch.name}</h3>
+          <h3 className="dish text-heading">
+            <a href={branchPath(branch)} className="decoration-red decoration-3 underline-offset-6 hover:underline">{branch.name}</a>
+          </h3>
           <address className="mt-2 text-ink-soft">
             {branch.street}<br />{[branch.area, branch.emirate].filter(Boolean).join(', ')}
           </address>
         </div>
         <div className="sm:pt-1.5"><PhoneNumbers place={branch} /></div>
       </div>
-      <div className="mt-5"><BranchActions branch={branch} /></div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <BranchActions branch={branch} />
+        <a href={branchPath(branch)} className="link py-1" aria-label={`Street map and details: ${branch.name}`}>Street map and details</a>
+      </div>
     </li>
   )
 }

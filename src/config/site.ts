@@ -17,6 +17,8 @@ interface SiteConfig {
   orderUrl: string | null
   email: string | null
   menuVerified: boolean
+  cuisines: string[]
+  analyticsId: string | null
   social: { network: SocialNetwork; handle: string; url: string }[]
   developer: { name: string; url: string }
 }
@@ -52,6 +54,13 @@ export const site: SiteConfig = {
 
   // Set to true once src/data/menu.ts matches the menu in the restaurant.
   menuVerified: false,
+
+  // Kinds of food, for search engines. TO CONFIRM: taken from the dishes on the menu.
+  cuisines: ['Kerala', 'Middle Eastern', 'Fast food'],
+
+  // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. While this is null
+  // nothing is measured and no consent banner is shown.
+  analyticsId: null,
 
   // TO CONFIRM. The supplied logo artwork shows the handle "hotncool.uae" next
   // to Instagram, Facebook, Snapchat and Twitter icons, but the live profile

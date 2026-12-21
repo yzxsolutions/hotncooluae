@@ -12,7 +12,8 @@ The site is complete, but these facts were not supplied. Nothing has been invent
 | Dishes, descriptions and categories. The current menu is a **draft** based on the project brief | `src/data/menu.ts`, then `menuVerified: true` in `src/config/site.ts` | The menu page asks visitors to call for today's dishes and prices |
 | Prices (AED) | `price` on each dish in `src/data/menu.ts` | Prices are hidden |
 | Which branch numbers use WhatsApp | `whatsapp` on each branch in `src/data/branches.ts` | No WhatsApp button on that branch |
-| Opening hours | Not supplied, and the site has no field for them yet | Visitors are asked to call |
+| Opening hours | `hours` on each branch in `src/data/branches.ts` | Visitors are asked to call |
+| Google Analytics measurement ID | `analyticsId` in `src/config/site.ts` | Nothing is measured and no consent banner is shown |
 | Main WhatsApp number | `whatsapp` in `src/config/site.ts` | WhatsApp buttons are hidden |
 | Online ordering link | `orderUrl` in `src/config/site.ts` | Order buttons call 06 522 2866 |
 | Social profiles. The logo artwork shows the handle `hotncool.uae` | `social` in `src/config/site.ts` | Links are hidden |
@@ -32,7 +33,9 @@ npm run lint       # code checks
 npm run build      # production site in dist/
 npm run preview    # view the production build, http://localhost:4173
 npm run preview:unconfirmed    # same, including branches awaiting confirmation
+npm run check      # SEO checks on the build in dist/
 npm run images     # after adding or replacing a photo
+npm run maps       # after adding or moving a branch
 ```
 
 `npm run build` creates a real HTML file for each page (`dist/menu/index.html` and so on), so every address opens directly and survives a refresh. It also writes `sitemap.xml` and `404.html`.
@@ -67,7 +70,7 @@ npm run images     # after adding or replacing a photo
 
 ### Branches
 
-`src/data/branches.ts` feeds the Locations page, the home page section, the Contact page, the footer and the data search engines read.
+`src/data/branches.ts` gives each branch its own page, such as `/locations/baniyas/`, and feeds the Locations page, the home page section, the Contact page, the footer and the data search engines read.
 
 **A place is published only when it has `confirmed: true`.** To approve one:
 
@@ -77,10 +80,14 @@ npm run images     # after adding or replacing a photo
 All five branches and the corporate office were approved in December 2026. If no branch is confirmed, the Locations page and its menu link disappear. A normal build leaves unconfirmed places out of the website's files, but this source file can be read by anyone while the repository is public.
 
 - `google` holds the branch's own Google Maps listing. Its `placeId` makes Get Directions open that exact branch. Find an ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
+- `id` is the page address. Do not change it once the page is published.
+- `about`, `description` and `nearby` must be specific to the branch. Copying them between branches harms search results.
+- `hours` stays `null` until management confirms them. Then, for example: `hours: [{ days: ['Saturday', 'Sunday'], opens: '10:00', closes: '02:00' }]`.
+- After adding a branch, run `npm run maps -- its-id` to draw its street map.
 - `whatsapp` stays `null` until the number is confirmed to use WhatsApp. Then enter digits only, with the country code.
 - `position` places the marker on the map drawing, which covers Dubai to Ajman. A branch outside that area needs a new `src/data/coastline.json`.
 
-The coastline comes from OpenStreetMap. Its licence requires the credit shown under the map, so keep it.
+The coastline and street maps come from OpenStreetMap. Its licence requires the credit shown on each map, so keep it.
 
 ### Banners and offers
 
@@ -128,7 +135,7 @@ On a free GitHub plan, Pages needs the repository to be public.
 
 In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. Then open **Actions**, choose the latest run and select **Re-run all jobs** if the first run failed because Pages was off.
 
-From now on, every push to `main` runs `.github/workflows/deploy.yml`: install, lint, build, deploy.
+From now on, every push to `main` runs `.github/workflows/deploy.yml`: install, lint, build, SEO check, deploy.
 
 ### 3. Connect hotncoolcafe.com
 
@@ -163,6 +170,8 @@ When the DNS check in **Settings → Pages** passes, tick **Enforce HTTPS**. The
 ### 5. After launch
 
 Add the domain to [Google Search Console](https://search.google.com/search-console) and submit `https://hotncoolcafe.com/sitemap.xml`. Create or claim the branch's Google Business Profile, which matters most for local searches.
+
+See [SEO-REPORT.md](SEO-REPORT.md) for the full steps, page titles, test results and what is still open.
 
 ## Arabic, later
 

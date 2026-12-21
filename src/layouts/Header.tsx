@@ -24,7 +24,8 @@ export function Header({ path }: { path: string }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const current = (href: string) => (href === path ? 'page' : undefined)
+  // A branch page also highlights Locations, the section it belongs to.
+  const current = (href: string) => (href === path ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined)
 
   return (
     <header
@@ -40,7 +41,7 @@ export function Header({ path }: { path: string }) {
                 <a
                   href={page.path}
                   aria-current={current(page.path)}
-                  className="border-b-3 border-transparent py-2 font-semibold transition-colors hover:border-steel aria-[current=page]:border-red"
+                  className="border-b-3 border-transparent py-2 font-semibold transition-colors hover:border-steel aria-[current]:border-red"
                 >
                   {page.nav}
                 </a>
@@ -82,7 +83,7 @@ export function Header({ path }: { path: string }) {
                 <li key={page.path}>
                   <a href={page.path} aria-current={current(page.path)} className="group flex items-center gap-4 py-2.5">
                     <span className="display text-[2.75rem]">{page.nav}</span>
-                    <span className="h-1 w-8 bg-red opacity-0 group-aria-[current=page]:opacity-100" />
+                    <span className="h-1 w-8 bg-red opacity-0 group-aria-[current]:opacity-100" />
                   </a>
                 </li>
               ))}

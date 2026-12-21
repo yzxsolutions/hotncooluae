@@ -1,17 +1,16 @@
 /** Used once per page by scripts/prerender.mjs to write the static HTML files. */
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
-import { pages, type PageId } from './config/pages'
+import { pages, routes, type Route } from './config/pages'
 import { site } from './config/site'
 import { allBranches, corporateOffice, type Branch } from './data/branches'
-import { branches, directionsUrl, office, placeUrl } from './lib/locations'
+import { branches, branchPath, branchTitle, office, placeUrl } from './lib/locations'
 import { photoSrcSet } from './components/Photo'
 import { heroSlides } from './data/offers'
-import { menu } from './data/menu'
 
-export { pages, site }
+export { routes, site }
 
-export const renderPage = (id: PageId) => renderToString(<App path={pages[id].path} />)
+export const renderPage = (route: Route) => renderToString(<App path={route.path} />)
 
 /** What still needs confirming before launch. Printed at the end of every build. */
 export function openQuestions() {
@@ -21,6 +20,9 @@ export function openQuestions() {
   if (!site.whatsapp) missing.push('No confirmed WhatsApp number (src/config/site.ts)')
   if (!site.email) missing.push('No email address (src/config/site.ts)')
   if (site.social.length === 0) missing.push('No verified social profiles (src/config/site.ts)')
+  const noHours = branches.filter((branch) => !branch.hours)
+  if (noHours.length) missing.push(`No opening hours: ${noHours.map((branch) => branch.name).join(', ')} (src/data/branches.ts)`)
+  if (!site.analyticsId) missing.push('Google Analytics is off: no measurement ID (src/config/site.ts)')
   const waiting = [...allBranches, corporateOffice].filter((place) => !place.confirmed)
   if (waiting.length) {
     missing.push(`Not confirmed by management, so ${branches.length === allBranches.length ? 'shown in THIS PREVIEW ONLY' : 'hidden'}: ${waiting.map((place) => place.name).join(', ')} (src/data/branches.ts)`)
@@ -28,8 +30,8 @@ export function openQuestions() {
   return missing
 }
 
-export function headTags(id: PageId) {
-  const page = pages[id]
+export function headTags(page: Route) {
+  const { id } = page
   const url = site.url + page.path
   const image = `${site.url}/images/brand/share.jpg`
   const tags = [
@@ -51,56 +53,83 @@ export function headTags(id: PageId) {
     `<meta property="og:image:height" content="630">`,
     `<meta property="og:image:alt" content="Hot N Cool logo beside a clay pot of Kerala biriyani">`,
     `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${escape(page.title)}">`,
+    `<meta name="twitter:description" content="${escape(page.description)}">`,
+    `<meta name="twitter:image" content="${image}">`,
   )
   if (id === 'home') {
     tags.push(
       `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="(width >= 64rem) 56vw, 100vw" imagesrcset="${photoSrcSet(heroSlides[0].photo, 'avif')}">`,
     )
   }
-  if (id === 'home' || id === 'menu' || id === 'contact' || id === 'locations') {
-    // "<" is escaped so that no text in the data can close the script element.
-    tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData()).replace(/</g, '\\u003c')}</script>`)
-  }
+  // "<" is escaped so that no text in the data can close the script element.
+  tags.push(`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredData(page) }).replace(/</g, '\\u003c')}</script>`)
   return tags.join('\n    ')
 }
 
-/** Company and branch details for search engines. Only confirmed facts are included. */
-function structuredData() {
-  const company = {
+const organizationId = `${site.url}/#organization`
+
+/**
+ * Facts for search engines. Each page describes only what a visitor can see on
+ * it, and only confirmed details are included.
+ */
+function structuredData({ id, branch }: Route) {
+  const graph: object[] = [organization()]
+  if (id === 'home') {
+    graph.push({ '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.legalName, alternateName: [site.name, 'Hot N Cool Cafe'], url: `${site.url}/`, inLanguage: site.lang, publisher: { '@id': organizationId } })
+  }
+  if (id === 'locations') graph.push(...branches.map(restaurant))
+  if (branch) {
+    graph.push(restaurant(branch), breadcrumbs([
+      ['Home', pages.home.path],
+      ['Locations', pages.locations.path],
+      [branch.name, branchPath(branch)],
+    ]))
+  }
+  return graph
+}
+
+function organization() {
+  return {
     '@type': 'Organization',
-    '@id': `${site.url}/#organization`,
+    '@id': organizationId,
     name: site.legalName,
-    url: site.url,
+    url: `${site.url}/`,
     logo: `${site.url}/images/brand/hotncool-logo.svg`,
+    telephone: site.phone.href.replace('tel:', ''),
+    ...(site.email && { email: site.email }),
     ...(site.social.length > 0 && { sameAs: site.social.map((profile) => profile.url) }),
-    ...(office && {
-      address: postalAddress(office),
-      contactPoint: { '@type': 'ContactPoint', contactType: 'Corporate office', telephone: office.phones[0].tel },
-    }),
+    ...(office && { address: postalAddress(office) }),
   }
-  const restaurant = {
-    url: site.url,
-    image: `${site.url}/images/brand/share.jpg`,
-    hasMenu: site.url + pages.menu.path,
-    servesCuisine: menu.map((category) => category.name).slice(0, 5),
-    currenciesAccepted: 'AED',
-    parentOrganization: { '@id': company['@id'] },
-  }
-  const places = branches.map((branch) => ({
-    ...restaurant,
+}
+
+function restaurant(branch: Branch) {
+  const url = site.url + branchPath(branch)
+  return {
     '@type': ['Restaurant', 'LocalBusiness'],
-    '@id': `${site.url}${pages.locations.path}#${branch.id}`,
-    name: `${site.name}, ${branch.name}`,
-    url: `${site.url}${pages.locations.path}#${branch.id}`,
+    '@id': `${url}#restaurant`,
+    name: branchTitle(branch),
+    url,
+    image: `${site.url}/images/brand/share.jpg`,
+    logo: `${site.url}/images/brand/hotncool-logo.svg`,
     telephone: branch.phones.map((phone) => phone.tel),
     address: postalAddress(branch),
     geo: { '@type': 'GeoCoordinates', latitude: branch.position.lat, longitude: branch.position.lng },
     hasMap: placeUrl(branch),
-    potentialAction: { '@type': 'TravelAction', target: directionsUrl(branch) },
-  }))
-  // Until a branch is confirmed, describe the restaurant without an address.
-  const general = { ...restaurant, '@type': 'Restaurant', '@id': `${site.url}/#restaurant`, name: site.legalName, telephone: site.phone.href.replace('tel:', '') }
-  return { '@context': 'https://schema.org', '@graph': [company, ...(places.length > 0 ? places : [general])] }
+    hasMenu: site.url + pages.menu.path,
+    servesCuisine: site.cuisines,
+    ...(branch.hours && {
+      openingHoursSpecification: branch.hours.map(({ days, opens, closes }) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes })),
+    }),
+    parentOrganization: { '@id': organizationId },
+  }
+}
+
+function breadcrumbs(trail: [name: string, path: string][]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + path })),
+  }
 }
 
 function postalAddress(place: Pick<Branch, 'street' | 'area' | 'emirate'>) {

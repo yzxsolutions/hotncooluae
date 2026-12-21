@@ -1,5 +1,6 @@
 import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react'
-import { orderAction } from '../lib/ordering'
+import { useContext } from 'react'
+import { CurrentBranch, orderAction } from '../lib/ordering'
 
 const icons = { phone: Phone, whatsapp: MessageCircle, web: ArrowUpRight }
 
@@ -11,14 +12,16 @@ interface OrderButtonProps {
 }
 
 export function OrderButton({ dish, className = 'btn', iconOnly }: OrderButtonProps) {
-  const action = orderAction(dish)
+  const branch = useContext(CurrentBranch)
+  const action = orderAction(dish, branch)
+  const detail = dish ?? (action.kind === 'phone' ? branch?.name : undefined)
   const Icon = icons[action.kind]
   const external = action.kind !== 'phone'
   return (
     <a
       href={action.href}
       className={className}
-      aria-label={dish ? `${action.label}: ${dish}` : undefined}
+      aria-label={detail ? `${action.label}: ${detail}` : undefined}
       {...(external && { target: '_blank', rel: 'noopener' })}
     >
       <Icon size={iconOnly ? 20 : 18} strokeWidth={2} aria-hidden />

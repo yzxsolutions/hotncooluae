@@ -139,7 +139,7 @@ function Category({ category, first }: { category: MenuCategory; first: boolean 
     <section id={category.id} aria-labelledby={`${category.id}-title`} className="wrap scroll-mt-40 py-10 lg:py-14">
       <div className="grid gap-x-10 gap-y-6 md:grid-cols-12">
         <div className="settle aspect-3/2 overflow-hidden bg-navy-deep md:col-span-4 md:aspect-4/3 md:self-start">
-          <Photo name={category.photo} focus={category.focus} priority={first} sizes="(width >= 48rem) 32vw, 100vw" className="size-full object-cover" />
+          <Photo name={category.photo} focus={category.focus} priority={first} sizes="(width >= 48rem) 32vw, calc(100vw - 2.5rem)" className="size-full object-cover" />
         </div>
         <div className="md:col-span-8">
           <h2 id={`${category.id}-title`} className={`display text-title ${sideText[category.side]}`}>{category.name}</h2>

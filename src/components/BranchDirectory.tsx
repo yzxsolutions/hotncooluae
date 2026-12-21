@@ -1,5 +1,4 @@
-import { pages } from '../config/pages'
-import { branchesByEmirate, directionsUrl } from '../lib/locations'
+import { branchesByEmirate, branchPath, directionsUrl } from '../lib/locations'
 import { PhoneNumbers } from './BranchActions'
 
 /** Every branch at a glance, one column per emirate. */
@@ -12,7 +11,7 @@ export function BranchDirectory() {
           <ul className="mt-4">
             {group.branches.map((branch) => (
               <li key={branch.id} className="rule border-t py-5">
-                <a href={`${pages.locations.path}#${branch.id}`} className="dish text-item decoration-red decoration-3 underline-offset-6 hover:underline">
+                <a href={branchPath(branch)} className="dish text-item decoration-red decoration-3 underline-offset-6 hover:underline">
                   {branch.name}
                 </a>
                 <address className="mt-1.5 text-[0.9375rem] leading-normal text-(--muted)">

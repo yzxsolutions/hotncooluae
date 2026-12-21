@@ -1,3 +1,4 @@
+import { site } from '../config/site'
 import type { Branch, Emirate, Place } from '../data/branches'
 
 /**
@@ -19,6 +20,11 @@ const emirates: Emirate[] = ['Dubai', 'Sharjah', 'Ajman']
 export const branchesByEmirate = emirates
   .map((emirate) => ({ emirate, branches: branches.filter((branch) => branch.emirate === emirate) }))
   .filter((group) => group.branches.length > 0)
+
+export const branchPath = (branch: Branch) => `/locations/${branch.id}/`
+
+/** The branch as people search for it, e.g. "Hot N Cool Muweilah". */
+export const branchTitle = (branch: Branch) => `${site.name} ${branch.name}`
 
 export const directionsUrl = ({ google }: Place) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(google.name)}&destination_place_id=${google.placeId}`

@@ -1,7 +1,9 @@
 import type { ComponentType } from 'react'
-import { pageIdFromPath, pages, type PageId } from './config/pages'
+import { routeFromPath, type PageId } from './config/pages'
 import { Layout } from './layouts/Layout'
+import { CurrentBranch } from './lib/ordering'
 import { About } from './pages/About'
+import { BranchPage } from './pages/BranchPage'
 import { Contact } from './pages/Contact'
 import { Gallery } from './pages/Gallery'
 import { Home } from './pages/Home'
@@ -24,11 +26,14 @@ const views: Record<PageId, ComponentType> = {
 }
 
 export function App({ path }: { path: string }) {
-  const id = pageIdFromPath(path)
-  const View = views[id]
+  const route = routeFromPath(path)
+  const View = route.id === 'branch' ? null : views[route.id]
   return (
-    <Layout path={pages[id].path}>
-      <View />
-    </Layout>
+    <CurrentBranch value={route.branch}>
+      <Layout path={route.path}>
+        {View && <View />}
+        {route.branch && <BranchPage branch={route.branch} />}
+      </Layout>
+    </CurrentBranch>
   )
 }
