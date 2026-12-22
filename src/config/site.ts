@@ -26,7 +26,7 @@ interface SiteConfig {
 export const site: SiteConfig = {
   name: 'Hot N Cool',
   legalName: 'Hot N Cool UAE',
-  url: 'https://hotncoolcafe.com',
+  url: 'https://hotncool.ae',
   description:
     'Biriyani, burgers, shawarma, sandwiches and fresh juices, made to order in the UAE.',
 

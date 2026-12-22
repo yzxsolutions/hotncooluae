@@ -3,7 +3,7 @@
 import { access, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 
-const ORIGIN = 'https://hotncoolcafe.com'
+const ORIGIN = 'https://hotncool.ae'
 const problems = []
 const files = (await readdir('dist', { recursive: true })).filter((file) => file.endsWith('.html'))
 const html = new Map()

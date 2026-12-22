@@ -1,11 +1,13 @@
-# SEO report: hotncoolcafe.com
+# SEO report: hotncool.ae
 
 21 December 2026. Results are from the production build tested on a local server that behaves like GitHub Pages, unless stated otherwise.
 
 This work makes the site ready to be crawled and indexed. It does not show that Google has indexed the site or ranks it for anything; Search Console will show that after launch.
 
-- Sitemap: https://hotncoolcafe.com/sitemap.xml
-- Robots: https://hotncoolcafe.com/robots.txt
+The site moved to hotncool.ae in December 2026. The live-site results below were measured on the previous domain.
+
+- Sitemap: https://hotncool.ae/sitemap.xml
+- Robots: https://hotncool.ae/robots.txt
 
 ## Needs a decision or information from the business
 
@@ -31,7 +33,7 @@ This work makes the site ready to be crawled and indexed. It does not show that 
 | The font included weights and widths the site never uses | 90 KB reduced to 52 KB |
 | Menu photos downloaded one size too large on phones | Fixed |
 
-Already correct, and left alone: a real HTML file for every page, canonical addresses, language attributes, one H1 per page, alt text, image dimensions, AVIF and WebP images, lazy loading, favicon, `robots.txt`, `CNAME`, no `noindex` except on the 404 page. On the live site: unknown addresses return a real 404, `/menu` redirects to `/menu/`, and `http`, `www` and the old `yzxsolutions.github.io/hotncooluae/` address all redirect to https://hotncoolcafe.com.
+Already correct, and left alone: a real HTML file for every page, canonical addresses, language attributes, one H1 per page, alt text, image dimensions, AVIF and WebP images, lazy loading, favicon, `robots.txt`, `CNAME`, no `noindex` except on the 404 page. On the live site: unknown addresses return a real 404, `/menu` redirects to `/menu/`, and `http`, `www` and the old `yzxsolutions.github.io/hotncooluae/` address all redirect to https://hotncool.ae.
 
 ## What was added
 
@@ -95,10 +97,10 @@ Lighthouse, one run per page. The mobile test simulates a mid-range phone on slo
 
 ## Google Search Console
 
-1. Open https://search.google.com/search-console and choose **Add property → Domain**, then enter `hotncoolcafe.com`.
-2. Copy the TXT record it gives you. In GoDaddy, open **DNS → Add record**, choose TXT, name `@`, and paste it. Leave the other records alone.
+1. Open https://search.google.com/search-console and choose **Add property → Domain**, then enter `hotncool.ae`.
+2. Copy the TXT record it gives you. In Hostinger, open the domain's DNS records, choose TXT, name `@`, and paste it. Leave the other records alone.
 3. Back in Search Console, choose **Verify**. It can take a few hours.
-4. Under **Sitemaps**, submit `https://hotncoolcafe.com/sitemap.xml`.
+4. Under **Sitemaps**, submit `https://hotncool.ae/sitemap.xml`.
 5. Use **URL inspection → Request indexing** for the home page, the menu, Locations and each branch page.
 6. Test a branch page at https://search.google.com/test/rich-results.
 7. After a few weeks, check **Pages** for indexing problems and **Performance** for searches.
@@ -108,7 +110,7 @@ Lighthouse, one run per page. The mobile test simulates a mid-range phone on slo
 For local searches this matters more than anything on the website.
 
 1. Sign in at https://business.google.com with the company account and claim every branch listing.
-2. Set each listing's **website** to that branch's own page, for example `https://hotncoolcafe.com/locations/muweilah/`, and its menu link to `https://hotncoolcafe.com/menu/`.
+2. Set each listing's **website** to that branch's own page, for example `https://hotncool.ae/locations/muweilah/`, and its menu link to `https://hotncool.ae/menu/`.
 3. Make the name, address and phone match the website exactly. Listing names currently vary: "HOT N COOL Baniyas Br", "HOT N COOL - Jurf, Ajman", "Hot N Cool Al Taawun".
 4. Add the Gold Souk landline, or remove it from the website if it is not in use.
 5. **The corporate office is listed as a restaurant.** Change its category to Corporate office so customers do not go there to eat.

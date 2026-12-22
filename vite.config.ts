@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { allBranches, corporateOffice, type Place } from './src/data/branches'
 
-// The site is served from the root of hotncoolcafe.com, so the base is "/".
+// The site is served from the root of hotncool.ae, so the base is "/".
 // If you ever need to serve it from username.github.io/repo-name/ instead,
 // the internal links in src/config/pages.ts must be prefixed as well.
 export default defineConfig(({ command, isSsrBuild }) => {

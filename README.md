@@ -1,6 +1,6 @@
 # Hot N Cool UAE website
 
-The official website for Hot N Cool UAE, served at **https://hotncoolcafe.com**.
+The official website for Hot N Cool UAE, served at **https://hotncool.ae**.
 It is a static site: React, Vite, TypeScript and Tailwind CSS, written out as plain HTML pages and hosted on GitHub Pages. There is no server, database or checkout.
 
 ## Before launch: details to confirm
@@ -135,15 +135,15 @@ In the repository, open **Settings → Pages** and set **Source** to **GitHub Ac
 
 From now on, every push to `main` runs `.github/workflows/deploy.yml`: install, lint, build, SEO check, deploy.
 
-### 3. Connect hotncoolcafe.com
+### 3. Connect hotncool.ae
 
-> The domain currently shows a GoDaddy Website Builder "Launching Soon" page. Changing the DNS records replaces it.
+> The domain is managed at Hostinger. Until its DNS records are changed it shows a Hostinger parking page.
 
-First, in **Settings → Pages → Custom domain**, enter `hotncoolcafe.com` and save. This setting is what connects the domain; with GitHub Actions the `CNAME` file alone does not.
+First, in **Settings → Pages → Custom domain**, enter `hotncool.ae` and save. This setting is what connects the domain; with GitHub Actions the `CNAME` file alone does not.
 
-Then in GoDaddy, open **My Products → hotncoolcafe.com → DNS**:
+Then in Hostinger, open **Domains → hotncool.ae → DNS / Nameservers**:
 
-1. Disconnect the Website Builder site if GoDaddy asks, and delete the existing `A` record for `@` and `CNAME` record for `www`.
+1. Delete the existing `A` record for `@` (2.57.91.91) and the `CNAME` record for `www`.
 2. Turn off any domain forwarding.
 3. Add these records:
 
@@ -157,9 +157,9 @@ Then in GoDaddy, open **My Products → hotncoolcafe.com → DNS**:
 | AAAA | @ | 2606:50c0:8001::153 |
 | AAAA | @ | 2606:50c0:8002::153 |
 | AAAA | @ | 2606:50c0:8003::153 |
-| CNAME | www | YOUR-ACCOUNT.github.io |
+| CNAME | www | yzxsolutions.github.io |
 
-**Leave `MX` and `TXT` records alone**: they run the domain's email. Changes usually appear within an hour but can take up to 48.
+Changes usually appear within an hour but can take up to 48.
 
 ### 4. Turn on HTTPS
 
@@ -167,7 +167,7 @@ When the DNS check in **Settings → Pages** passes, tick **Enforce HTTPS**. The
 
 ### 5. After launch
 
-Add the domain to [Google Search Console](https://search.google.com/search-console) and submit `https://hotncoolcafe.com/sitemap.xml`. Create or claim the branch's Google Business Profile, which matters most for local searches.
+Add the domain to [Google Search Console](https://search.google.com/search-console) and submit `https://hotncool.ae/sitemap.xml`. Create or claim the branch's Google Business Profile, which matters most for local searches.
 
 See [SEO-REPORT.md](SEO-REPORT.md) for the full steps, page titles, test results and what is still open.
 
