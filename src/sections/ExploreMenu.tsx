@@ -12,7 +12,7 @@ export function ExploreMenu() {
         </h2>
         <a href={pages.menu.path} className="link font-semibold">See the menu</a>
       </div>
-      <Half side="hot" word="Hot" text="From the pot, the grill and the fryer, straight to the table." />
+      <Half side="hot" word="Hot" text="From the charcoal grill, the fryer and the sandwich press, straight to the table." />
       <Half side="cool" word="Cool" text="Blended, poured and served cold, whatever the weather is doing." />
     </section>
   )

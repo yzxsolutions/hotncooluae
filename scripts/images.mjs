@@ -36,8 +36,8 @@ async function convert(folder, file) {
 }
 
 async function shareImage() {
-  const photo = await sharp(`${SRC}/banners/biriyani-claypot.jpg`)
-    .extract({ left: 700, top: 420, width: 1050, height: 945 })
+  const photo = await sharp(`${SRC}/banners/combo-burger-wings.jpg`)
+    .extract({ left: 760, top: 440, width: 1050, height: 945 })
     .resize(700, 630)
     .toBuffer()
   const logo = await sharp(`${OUT}/brand/hotncool-logo.svg`, { density: 150 }).resize({ height: 440 }).toBuffer()

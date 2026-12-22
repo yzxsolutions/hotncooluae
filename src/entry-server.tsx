@@ -51,7 +51,7 @@ export function headTags(page: Route) {
     `<meta property="og:image" content="${image}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="Hot N Cool logo beside a clay pot of Kerala biriyani">`,
+    `<meta property="og:image:alt" content="Hot N Cool logo beside a crispy chicken burger, chicken wings and fries">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${escape(page.title)}">`,
     `<meta name="twitter:description" content="${escape(page.description)}">`,

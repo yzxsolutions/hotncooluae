@@ -35,28 +35,6 @@ export interface MenuCategory {
 
 export const menu: MenuCategory[] = [
   {
-    id: 'biriyani', name: 'Biriyani', side: 'hot', photo: 'biriyani-claypot-tall', focus: '50% 78%',
-    items: [
-      { id: 'chicken-biriyani', name: 'Chicken Biriyani', price: 16, featured: true, photo: 'biriyani-leaf' },
-      { id: 'mutton-biriyani', name: 'Mutton Biriyani', price: 22 },
-      { id: 'bbq-chicken-biriyani', name: 'BBQ Chicken Biriyani', description: 'With charcoal-grilled chicken.', price: 17 },
-      { id: 'tandoori-biriyani', name: 'Tandoori Biriyani', price: 22 },
-      { id: 'prawns-biriyani', name: 'Prawns Biriyani', price: 22 },
-      { id: 'veg-biriyani', name: 'Veg Biriyani', price: 13 },
-    ],
-  },
-  {
-    id: 'shawarma', name: 'Shawarma & Paratha', side: 'hot', photo: 'shawarma',
-    items: [
-      { id: 'shawarma-roll', name: 'Shawarma Roll', description: 'Served with pickles.', price: 7, featured: true, photo: 'shawarma' },
-      { id: 'chicken-paratha', name: 'Chicken Paratha', price: 5 },
-      { id: 'falafel-paratha', name: 'Falafel Paratha', price: 6 },
-      { id: 'kabab-paratha', name: 'Kabab Paratha', description: 'Chicken or meat, with fries.', price: 13 },
-      { id: 'zinger-paratha-special', name: 'Zinger Paratha Special', description: 'Crispy chicken, with fries.', price: 14 },
-      { id: 'tikka-paratha', name: 'Tikka Paratha', description: 'With fries.', price: 15 },
-    ],
-  },
-  {
     id: 'burgers', name: 'Burgers', side: 'hot', photo: 'burger-zinger',
     items: [
       { id: 'zinger-burger', name: 'Zinger Burger', description: 'Crispy chicken, lettuce and cheese, with fries.', price: 15, featured: true, photo: 'burger-zinger' },
@@ -65,6 +43,18 @@ export const menu: MenuCategory[] = [
       { id: 'mushroom-swiss', name: 'Mushroom Swiss', description: 'Chicken or beef, with fries.', price: [26, 28] },
       { id: 'classic-burger', name: 'Classic Burger', description: 'With fries.', price: 28 },
       { id: 'angus-burger', name: 'Angus Burger', price: 30 },
+    ],
+  },
+  {
+    id: 'sandwiches', name: 'Sandwiches & Wraps', side: 'hot', photo: 'club-sandwich',
+    items: [
+      { id: 'club-with-chips', name: 'Club With Chips', price: 15, featured: true, photo: 'club-sandwich' },
+      { id: 'zinger-club', name: 'Zinger Club', price: 18 },
+      { id: 'hot-n-cool-club', name: 'Hot N Cool Club', description: 'Club sandwiches and mini burgers on one plate.', price: 28 },
+      { id: 'family-club', name: 'Family Club', description: 'A sharing board of sandwiches and wraps, with fries.', price: 60 },
+      { id: 'grill-chicken-wrap', name: 'Grill Chicken Wrap', description: 'With fries.', price: 16 },
+      { id: 'twister-wrap', name: 'Twister Wrap', description: 'Crispy chicken and cheese, with fries.', price: 17 },
+      { id: 'exotica-wrap', name: 'Exotica Wrap', description: 'With fries and dips.', price: 20 },
     ],
   },
   {
@@ -80,6 +70,17 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
+    id: 'shawarma', name: 'Shawarma & Paratha', side: 'hot', photo: 'shawarma',
+    items: [
+      { id: 'shawarma-roll', name: 'Shawarma Roll', description: 'Served with pickles.', price: 7, featured: true, photo: 'shawarma' },
+      { id: 'chicken-paratha', name: 'Chicken Paratha', price: 5 },
+      { id: 'falafel-paratha', name: 'Falafel Paratha', price: 6 },
+      { id: 'kabab-paratha', name: 'Kabab Paratha', description: 'Chicken or meat, with fries.', price: 13 },
+      { id: 'zinger-paratha-special', name: 'Zinger Paratha Special', description: 'Crispy chicken, with fries.', price: 14 },
+      { id: 'tikka-paratha', name: 'Tikka Paratha', description: 'With fries.', price: 15 },
+    ],
+  },
+  {
     id: 'fried-chicken', name: 'Broasted Chicken', side: 'hot', photo: 'fried-chicken',
     items: [
       { id: 'snack-meal', name: 'Snack Meal', description: '2 pieces of chicken, fries, ketchup, mayo and a bun.', price: 15 },
@@ -87,18 +88,6 @@ export const menu: MenuCategory[] = [
       { id: 'jumbo-meal', name: 'Jumbo Meal', description: '5 pieces of chicken, fries, ketchup, mayo and 2 buns.', price: 29 },
       { id: 'family-meal', name: 'Family Meal', description: '8 pieces of chicken, fries, coleslaw, 4 buns, sauces and a 1 litre Pepsi.', price: 52 },
       { id: '5-piece-strips', name: '5 Piece Strips', description: 'Chicken strips, fries, ketchup, mayo and 2 buns.', price: 22 },
-    ],
-  },
-  {
-    id: 'sandwiches', name: 'Clubs & Wraps', side: 'hot', photo: 'club-sandwich',
-    items: [
-      { id: 'club-with-chips', name: 'Club With Chips', price: 15, featured: true, photo: 'club-sandwich' },
-      { id: 'zinger-club', name: 'Zinger Club', price: 18 },
-      { id: 'hot-n-cool-club', name: 'Hot N Cool Club', description: 'Club sandwiches and mini burgers on one plate.', price: 28 },
-      { id: 'family-club', name: 'Family Club', description: 'A sharing board of sandwiches and wraps, with fries.', price: 60 },
-      { id: 'grill-chicken-wrap', name: 'Grill Chicken Wrap', description: 'With fries.', price: 16 },
-      { id: 'twister-wrap', name: 'Twister Wrap', description: 'Crispy chicken and cheese, with fries.', price: 17 },
-      { id: 'exotica-wrap', name: 'Exotica Wrap', description: 'With fries and dips.', price: 20 },
     ],
   },
   {
@@ -110,6 +99,17 @@ export const menu: MenuCategory[] = [
       { id: 'shawarma-pizza', name: 'Shawarma Pizza', price: [30, 38] },
       { id: 'super-chicken-pizza', name: 'Super Chicken Pizza', price: [32, 40] },
       { id: 'hnc-special-pizza', name: 'HNC Special Pizza', price: [32, 40] },
+    ],
+  },
+  {
+    id: 'biriyani', name: 'Biriyani', side: 'hot', photo: 'biriyani-claypot-tall', focus: '50% 78%',
+    items: [
+      { id: 'chicken-biriyani', name: 'Chicken Biriyani', price: 16, photo: 'biriyani-leaf' },
+      { id: 'mutton-biriyani', name: 'Mutton Biriyani', price: 22 },
+      { id: 'bbq-chicken-biriyani', name: 'BBQ Chicken Biriyani', description: 'With charcoal-grilled chicken.', price: 17 },
+      { id: 'tandoori-biriyani', name: 'Tandoori Biriyani', price: 22 },
+      { id: 'prawns-biriyani', name: 'Prawns Biriyani', price: 22 },
+      { id: 'veg-biriyani', name: 'Veg Biriyani', price: 13 },
     ],
   },
   {

@@ -91,7 +91,7 @@ Lighthouse, one run per page. The mobile test simulates a mid-range phone on slo
 
 ## Remaining limits
 
-- Image files keep short descriptive names such as `biriyani-claypot`. Names like `hot-n-cool-chicken-shawarma` should wait for real photos, since these are not photos of Hot N Cool's food.
+- Image files keep short descriptive names such as `burger-crispy`. Names like `hot-n-cool-chicken-shawarma` should wait for real photos, since these are not photos of Hot N Cool's food.
 - The site is in English only. The layout supports right-to-left, but there are no Arabic pages or `hreflang` tags until there is a full translation.
 - React makes up most of the JavaScript (97 KB compressed). It loads at low priority and the pages can be read without it.
 

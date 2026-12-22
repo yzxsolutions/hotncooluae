@@ -10,10 +10,10 @@ export function Story() {
           <h2 id="story-title" className="display text-title">More Than Just a Meal.</h2>
           <div className="mt-8 max-w-lg space-y-5">
             <p className="text-lead">
-              Some days call for a pot of biriyani and a full table. Others, a shawarma in one hand and a cold juice in the other.
+              Some days call for a club sandwich and a cold juice. Others, a mixed grill off the charcoal and a full table.
             </p>
             <p className="text-ink-soft">
-              Hot N Cool is built for both. We cook to order, season with a generous hand and keep the kitchen honest: good ingredients, high heat, and people who are glad you came in.
+              Hot N Cool is built for both, and for everyone who calls the UAE home, from Kerala and the rest of India to Europe and Africa. We cook to order, season with a generous hand and keep the kitchen honest: good ingredients, high heat, and people who are glad you came in.
             </p>
             <p><a href={pages.about.path} className="link font-semibold">Read more about us</a></p>
           </div>
@@ -34,8 +34,8 @@ export function Story() {
 
 const values = [
   { Icon: Flame, title: 'Freshly Prepared', text: 'Cooked when you order it, and sent out hot.' },
-  { Icon: Wheat, title: 'Authentic Flavours', text: 'Biriyani, charcoal-grilled chicken and shawarma made the way they should be.' },
-  { Icon: Leaf, title: 'Quality Ingredients', text: 'Fresh fruit in the juice, whole spices in the pot.' },
+  { Icon: Wheat, title: 'Authentic Flavours', text: 'Burgers, sandwiches and charcoal-grilled chicken made the way they should be.' },
+  { Icon: Leaf, title: 'Quality Ingredients', text: 'Fresh fruit in the juice, real charcoal under the grill.' },
   { Icon: Handshake, title: 'Friendly Service', text: 'Tell us how you like it. We are listening.' },
 ]
 

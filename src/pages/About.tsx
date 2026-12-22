@@ -23,12 +23,12 @@ export function About() {
 
       <section className="wrap section-y grid gap-x-10 gap-y-14 lg:grid-cols-12">
         <div className="space-y-6 text-[clamp(1.375rem,1.1rem+1.1vw,2.125rem)] leading-snug lg:col-span-7">
-          <p>Our name is the whole idea. Hot is the grill, the shawarma and the pot of biriyani that has been left alone just long enough. Cool is the juice, the shake and the dessert that comes after.</p>
-          <p>Put them on the same table and you have somewhere that works for a quick lunch, a family dinner or a tea on the way home.</p>
+          <p>Our name is the whole idea. Hot is the charcoal grill, the burger and the toasted club sandwich. Cool is the fresh juice, the shake and the dessert that comes after.</p>
+          <p>Put them on the same table and you have somewhere that works for a quick lunch, a family dinner or a tea on the way home, whether you grew up in Kerala, elsewhere in India, in Europe or in Africa.</p>
         </div>
         <div className="lg:col-span-4 lg:col-start-9">
           <div className="settle aspect-4/5 overflow-hidden bg-navy-deep">
-            <Photo name="biriyani-claypot-tall" focus="50% 80%" sizes="(width >= 64rem) 32vw, 100vw" className="size-full object-cover" />
+            <Photo name="club-sandwich" sizes="(width >= 64rem) 32vw, 100vw" className="size-full object-cover" />
           </div>
         </div>
       </section>

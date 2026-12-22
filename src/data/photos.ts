@@ -17,7 +17,6 @@ const pexels = (slug: string): Credit => ({
 })
 
 export const photos: Record<PhotoName, Photo> = {
-  'biriyani-claypot': { alt: 'Kerala chicken biriyani steaming in a clay pot, with pickle, raita and spices around it', temporary: true, credit: pexels('traditional-kerala-chicken-biryani-in-clay-pot-34159106') },
   'biriyani-claypot-tall': { alt: 'Clay pot of Kerala chicken biriyani on a woven mat', temporary: true, credit: pexels('traditional-kerala-chicken-biryani-in-clay-pot-34159109') },
   'biriyani-leaf': { alt: 'Chicken biriyani served on a banana leaf with boiled egg, gravy and beetroot raita', temporary: true, credit: pexels('close-up-photo-of-delicious-biryani-12392831') },
   'biriyani-platter': { alt: 'Biriyani on a banana leaf with raita, egg, onion and fried chicken', temporary: true, credit: pexels('close-up-photo-of-cooked-food-10219670') },

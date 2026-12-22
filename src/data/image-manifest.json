@@ -1,16 +1,4 @@
 {
-  "biriyani-claypot": {
-    "folder": "banners",
-    "width": 2400,
-    "height": 1600,
-    "widths": [
-      400,
-      720,
-      1080,
-      1600,
-      2200
-    ]
-  },
   "biriyani-claypot-tall": {
     "folder": "menu",
     "width": 2400,

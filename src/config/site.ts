@@ -28,7 +28,7 @@ export const site: SiteConfig = {
   legalName: 'Hot N Cool UAE',
   url: 'https://hotncool.ae',
   description:
-    'Biriyani, burgers, shawarma, sandwiches and fresh juices, made to order in the UAE.',
+    'Sandwiches, burgers, charcoal grill and fresh juices, made to order in the UAE.',
 
   // For a future Arabic edition: 'ar' and 'rtl'. The layout uses logical
   // (start/end) spacing, so it mirrors by itself.
@@ -56,7 +56,7 @@ export const site: SiteConfig = {
   menuVerified: true,
 
   // Kinds of food, for search engines, taken from the menu.
-  cuisines: ['Indian', 'Kerala', 'Middle Eastern', 'Fast food'],
+  cuisines: ['Sandwiches', 'Burgers', 'Grill', 'Juices', 'Fast food', 'Kerala', 'Indian', 'Middle Eastern'],
 
   // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. While this is null
   // nothing is measured and no consent banner is shown.

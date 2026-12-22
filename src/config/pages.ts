@@ -19,23 +19,23 @@ export const pages: Record<PageId, PageMeta> = {
   home: {
     path: '/',
     nav: 'Home',
-    title: 'Hot N Cool UAE | Restaurant in Dubai, Sharjah & Ajman',
+    title: 'Hot N Cool | Sandwiches, Burgers & Grill in Dubai, Sharjah, Ajman',
     description:
-      'Hot N Cool serves Kerala-style biriyani, shawarma, burgers, grilled chicken and fresh juices in Dubai, Sharjah and Ajman. See the menu and find your nearest branch.',
+      'Club sandwiches, burgers, charcoal grill and fresh juices in Dubai, Sharjah and Ajman, with branches open 24 hours. Find your nearest Hot N Cool.',
   },
   menu: {
     path: '/menu/',
     nav: 'Menu',
-    title: 'Hot N Cool Menu | Biriyani, Shawarma, Burgers & Juices',
+    title: 'Hot N Cool Menu | Sandwiches, Burgers, Charcoal Grill & Juices',
     description:
-      'Browse the Hot N Cool menu: biriyani, shawarma, burgers, charcoal grill, broasted chicken, pizza, fresh juices, shakes, falooda and karak tea, with prices in AED.',
+      'The Hot N Cool menu: club sandwiches, Zinger and Angus burgers, charcoal grill, peri peri, shawarma, fresh juices and karak tea, with prices in AED.',
   },
   about: {
     path: '/about/',
     nav: 'About Us',
-    title: 'About Hot N Cool | Hot Meals & Fresh Juices in the UAE',
+    title: 'About Hot N Cool | Grill, Burgers & Fresh Juices in the UAE',
     description:
-      'Hot N Cool is a UAE restaurant and cafeteria serving hot meals and cold drinks under one roof. Read about what we cook and how we like to serve it.',
+      'Hot N Cool is a UAE cafeteria serving sandwiches, burgers, charcoal grill and fresh juices to everyone, from Kerala and India to Europe and Africa.',
   },
   offers: {
     path: '/offers/',
@@ -58,7 +58,7 @@ export const pages: Record<PageId, PageMeta> = {
     nav: 'Gallery',
     title: 'Food Gallery | Hot N Cool UAE',
     description:
-      'Biriyani, burgers, shawarma, grilled chicken, juices and desserts: a look at the food behind Hot N Cool UAE.',
+      'Club sandwiches, burgers, charcoal-grilled chicken, fresh juices and desserts: a look at the food behind Hot N Cool UAE.',
   },
   contact: {
     path: '/contact/',
