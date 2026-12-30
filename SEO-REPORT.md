@@ -1,17 +1,18 @@
 # SEO report: hotncool.ae
 
-30 December 2026. Results come from the production build on a local server that behaves like GitHub Pages, unless stated otherwise.
+30 December 2026. **Everything in this report is live on https://hotncool.ae.** Results come from the production build on a local server that behaves like GitHub Pages, unless stated otherwise.
 
 This work helps Google read the site and match it to more searches. It does not show how the site ranks. Search Console will show that in the weeks after launch.
 
 ## Do these first
 
-1. **Turn on Enforce HTTPS.** `http://hotncool.ae/` currently opens without moving to `https://`, so the site is reachable at two addresses. In the GitHub repository, open **Settings → Pages** and tick **Enforce HTTPS**. An earlier version of this report said this redirect worked; on 30 December it did not.
-2. **Review the new wording.** The category introductions, the tips under "Before you order" and the "Getting here" text on branch pages are new. They use only the menu, the approved branch details and map distances, plus general descriptions of karak, zafran and falooda. Please have someone from the restaurant read them.
+1. **Review the new wording.** The answers on `/faq/`, the category introductions, the tips under "Before you order" and the "Getting here" text on branch pages are new. They use only the menu, the approved branch details and map distances, plus general descriptions of karak, zafran and falooda. Please have someone from the restaurant read them.
+2. **Submit the sitemap again** in Google Search Console and request indexing (section 9).
 3. **Point each Google Business Profile at its own page** (section 10).
 
 ## 1. Already in place and kept
 
+- HTTPS everywhere: `http://hotncool.ae/` moves permanently (301) to `https://hotncool.ae/`. Checked on the live site on 30 December
 - A complete HTML file for every page, so nothing depends on JavaScript to be read
 - Canonical addresses, unique titles and descriptions, share tags, one H1 per page
 - Organization, WebSite, Restaurant and breadcrumb data
@@ -46,7 +47,7 @@ This work helps Google read the site and match it to more searches. It does not 
 
 ## 4. Pages and titles
 
-The 11 pages under `/menu/` are new. The sitemap lists all 24.
+The 11 pages under `/menu/` are new. With `/faq/` (section 11), the sitemap lists 25.
 
 | Page | Title |
 | --- | --- |
@@ -57,6 +58,7 @@ The 11 pages under `/menu/` are new. The sitemap lists all 24.
 | `/locations/` | Hot N Cool Locations \| Dubai, Sharjah & Ajman |
 | `/gallery/` | Food Gallery \| Hot N Cool UAE |
 | `/contact/` | Contact Hot N Cool \| Phone Numbers & Ordering |
+| `/faq/` | Common Questions: Hours, Prices & Orders \| Hot N Cool UAE |
 | `/privacy-policy/` | Privacy Policy \| Hot N Cool UAE |
 | `/locations/gold-souk-extension/` | Hot N Cool Gold Souk Extension \| Cafeteria in Deira, Dubai |
 | `/locations/baniyas/` | Hot N Cool Baniyas \| 24-Hour Restaurant in Deira, Dubai |
@@ -84,7 +86,7 @@ Each category page has an introduction, dishes and prices, photos, tips, every b
 - **Branch pages and Locations:** Restaurant, with the same ID in both places
 - Nothing about ratings, reviews or price ranges
 - The Schema Markup Validator found 0 errors and 0 warnings on five pages: Home, Menu, Burgers, Locations and Muweilah
-- **Not done:** Google's Rich Results Test, which needs the pages to be live. Of this data, Google shows breadcrumbs and restaurant details in results. Menu data helps it understand the page but has no special display.
+- **Not done:** Google's Rich Results Test, which can be run now that the pages are live. Of this data, Google shows breadcrumbs and restaurant details in results. Menu data helps it understand the page but has no special display.
 
 ## 6. Performance
 
@@ -119,17 +121,17 @@ Also tested in Chrome: 24 pages at four screen widths, with no errors, broken im
 | Social profiles, email, ordering link | Left out until supplied |
 | **Arabic translation** | No Arabic pages were published, because no approved translation exists. They need checked text, Arabic dish names from the printed menu and an Arabic typeface. Language tags (`hreflang`) come with them |
 
-## 8. Deploying
+## 8. Deploying future changes
 
 1. Run `npm run build && npm run preview` and review the site at http://localhost:4173.
 2. Commit, then push to `main`. GitHub Actions builds, checks and publishes it. A failed check stops the deployment.
-3. Open https://hotncool.ae/menu/burgers/ to confirm that the new pages are live.
+3. Open the changed page on https://hotncool.ae to confirm that it is live.
 
-## 9. Google Search Console, after deploying
+## 9. Google Search Console
 
 1. The domain already has a Google verification record in its DNS. Leave it there.
 2. Under **Sitemaps**, submit `https://hotncool.ae/sitemap.xml` again.
-3. Use **URL inspection → Request indexing** for Home, Menu, the five branch pages and the main category pages. There is a daily limit, so spread them over a few days.
+3. Use **URL inspection → Request indexing** for Home, Menu, `/faq/`, `/about/`, the five branch pages and the main category pages. There is a daily limit, so spread them over a few days.
 4. Test a branch page and a category page at https://search.google.com/test/rich-results.
 5. After two to four weeks, check **Pages** for indexing problems and **Performance** for the searches that bring visitors.
 
@@ -158,7 +160,7 @@ The listings were not checked again for this report. From the earlier review:
 
 This makes facts easy to quote. It does not guarantee that Google, ChatGPT or others will quote them.
 
-- **New page, `/faq/`:** "Common Questions: Hours, Prices & Orders | Hot N Cool UAE". It is linked from the footer, Contact and every branch page. The sitemap now lists 25 pages.
+- **New page, `/faq/`:** "Common Questions: Hours, Prices & Orders | Hot N Cool UAE". It is linked from the footer, Contact and every branch page.
 - **Branch pages:** three questions each, on opening hours, a nearby landmark and how to order.
 - **About and Home:** both now say how many branches there are, where they are and when they open.
 - **Confirmed by the business on 30 December 2026 and now stated:** the food is halal, it has been open since 1991, and every branch does dine-in, takeaway and delivery.
