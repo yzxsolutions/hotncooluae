@@ -14,6 +14,7 @@ const count = (text, pattern) => (text.match(pattern) ?? []).length
 const decode = (text) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<')
 const seen = { title: new Map(), description: new Map() }
 const indexable = []
+const linked = new Set()
 
 for (const [file, text] of html) {
   const report = (message) => problems.push(`${file}: ${message}`)
@@ -35,6 +36,8 @@ for (const [file, text] of html) {
     if (!/\balt="/.test(tag)) report(`image without alt: ${tag.slice(0, 80)}`)
     if (!/\bwidth="/.test(tag) || !/\bheight="/.test(tag)) report(`image without size: ${tag.slice(0, 80)}`)
   }
+  const ids = [...body.matchAll(/\sid="([^"]*)"/g)].map(([, id]) => id)
+  for (const id of new Set(ids)) if (ids.filter((other) => other === id).length > 1) report(`uses id "${id}" twice`)
   if (text.includes('github.io')) report('mentions a github.io address')
 
   if (file === '404.html') {
@@ -55,7 +58,7 @@ for (const [file, text] of html) {
     const blocks = [...text.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
     if (blocks.length !== 1) report('needs one structured data block')
     for (const [, json] of blocks) {
-      try { JSON.parse(json) } catch { report('structured data is not valid JSON') }
+      try { checkFacts(JSON.parse(json)['@graph'], text, address, report) } catch { report('structured data is not valid JSON') }
     }
   }
 
@@ -65,9 +68,12 @@ for (const [file, text] of html) {
     const [target, hash] = link.split('#')
     const page = path.join(target, 'index.html').slice(1)
     if (target.endsWith('/') ? !html.has(page) : !(await exists(`dist${target}`))) report(`broken link ${link}`)
-    else if (hash && !html.get(page)?.includes(`id="${hash}"`)) report(`no #${hash} on ${target}`)
+    else if (target !== address) linked.add(ORIGIN + target)
+    if (hash && html.has(page) && !html.get(page)?.includes(`id="${hash}"`)) report(`no #${hash} on ${target}`)
   }
 }
+
+for (const url of indexable) if (!linked.has(url)) problems.push(`${url}: no other page links here`)
 
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url)
@@ -77,6 +83,34 @@ if (new Set(listed).size !== listed.length) problems.push('sitemap.xml: lists a 
 const robots = await readFile('dist/robots.txt', 'utf8')
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`) || /^Disallow:\s*\S/m.test(robots)) problems.push('robots.txt: no sitemap line, or it blocks something')
 if ((await readFile('dist/CNAME', 'utf8')).trim() !== new URL(ORIGIN).host) problems.push('CNAME: wrong domain')
+
+/** The structured data must be complete, and say only what the page itself shows. */
+function checkFacts(graph, text, address, report) {
+  const visible = decode(text.slice(text.indexOf('<body>')).replace(/<!--.*?-->/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ')
+  const all = (type) => graph.filter((entry) => [entry['@type']].flat().includes(type))
+  if (/"(aggregateRating|review|priceRange)"/.test(JSON.stringify(graph))) report('structured data has ratings, reviews or price ranges, which nobody has confirmed')
+
+  for (const place of all('Restaurant')) {
+    for (const field of ['@id', 'name', 'url', 'image', 'logo', 'telephone', 'address', 'geo', 'openingHoursSpecification', 'servesCuisine', 'hasMenu', 'hasMap', 'parentOrganization']) {
+      if (!place[field] || place[field].length === 0) report(`${place.name} has no ${field} in the structured data`)
+    }
+    for (const number of place.telephone) if (!visible.replace(/\s/g, '').includes(number)) report(`${number} is in the structured data but not on the page`)
+    const always = place.openingHoursSpecification.every((entry) => entry.opens === '00:00' && entry.closes === '23:59')
+    if (address.startsWith('/locations/') && address !== '/locations/') {
+      const head = text.slice(0, text.indexOf('</head>'))
+      if (!always && /24[- ]hour/i.test(head)) report('is described as open 24 hours, but is not')
+    }
+  }
+  const sections = [...all('MenuSection'), ...all('Menu').flatMap((entry) => entry.hasMenuSection)]
+  for (const dish of sections.flatMap((section) => section.hasMenuItem)) {
+    if (!visible.includes(dish.name)) report(`${dish.name} is in the structured data but not on the page`)
+    for (const offer of [dish.offers ?? []].flat()) if (typeof offer.price !== 'number' || offer.priceCurrency !== 'AED') report(`${dish.name} has a wrong price`)
+  }
+  if (/^\/(menu|locations)\/./.test(address)) {
+    const trail = all('BreadcrumbList')[0]?.itemListElement
+    if (trail?.length !== 3 || trail[2].item !== ORIGIN + address || !text.includes('aria-label="Breadcrumb"')) report('has no correct breadcrumb')
+  }
+}
 
 if (problems.length) {
   console.error(problems.join('\n'))

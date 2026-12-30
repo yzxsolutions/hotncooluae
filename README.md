@@ -12,7 +12,7 @@ The site is complete, but these facts were not supplied. Nothing has been invent
 | Which other branch numbers use WhatsApp (Al Jurf is confirmed) | `whatsapp` on each branch in `src/data/branches.ts` | No WhatsApp button on that branch |
 | Google Analytics measurement ID | `analyticsId` in `src/config/site.ts` | Nothing is measured and no consent banner is shown |
 | Main WhatsApp number | `whatsapp` in `src/config/site.ts` | WhatsApp buttons are hidden |
-| Online ordering link | `orderUrl` in `src/config/site.ts` | Order buttons call 06 522 2866 |
+| Online ordering link | `orderUrl` in `src/config/site.ts` | Order buttons ask which branch to call |
 | Social profiles. The logo artwork shows the handle `hotncool.uae` | `social` in `src/config/site.ts` | Links are hidden |
 | Email address | `email` in `src/config/site.ts` | Hidden |
 | Offer wording and days, including combos | `src/data/offers.ts` | Shown as written |
@@ -44,6 +44,7 @@ npm run maps       # after adding or moving a branch
 | Phone, WhatsApp, ordering link, email, social links | `src/config/site.ts` |
 | Page addresses, titles and search descriptions | `src/config/pages.ts` |
 | Menu categories, dishes, prices, favourites | `src/data/menu.ts` |
+| Words on each category's own page, such as `/menu/burgers/` | `src/data/categories.ts` |
 | Home page banners and offers | `src/data/offers.ts` |
 | Branches and corporate office | `src/data/branches.ts` |
 | Gallery | `src/data/gallery.ts` |
@@ -65,7 +66,13 @@ The website shows a selection from the printed menu (491 items, December 2026). 
 }
 ```
 
-(The price above only shows the format.) Each category has `side: 'hot'` or `side: 'cool'`, which decides its half of the home page.
+(The price above only shows the format.) Each category has `side: 'hot'` or `side: 'cool'`, which decides its half of the home page. `alsoKnownAs` lists other spellings the menu search should find, such as biryani.
+
+Every category has its own page. The dishes and prices on it, and in the data search engines read, come from `menu.ts`, so change them only there. Its address, title, introduction and tips are in `src/data/categories.ts`. Do not change a category `id` or `slug` once published: links to `/menu/#id` and `/menu/slug/` would stop working.
+
+### Ordering
+
+"Call to Order" opens a list of the branches with their hours and numbers. On a branch's own page it rings that branch directly. The main line, 06 522 2866, stays available everywhere; it is Muweilah’s number, and that branch is closed from 2 AM to 10 AM.
 
 ### Branches
 
@@ -80,7 +87,7 @@ All five branches and the corporate office were approved in December 2026. If no
 
 - `google` holds the branch's own Google Maps listing. Its `placeId` makes Get Directions open that exact branch. Find an ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
 - `id` is the page address. Do not change it once the page is published.
-- `about`, `description` and `nearby` must be specific to the branch. Copying them between branches harms search results.
+- `about`, `gettingHere`, `ordering`, `title`, `description` and `nearby` must be specific to the branch. Copying them between branches harms search results.
 - `hours` stays `null` until management confirms them. Then, for example: `hours: [{ days: ['Saturday', 'Sunday'], opens: '10:00', closes: '02:00' }]`.
 - After adding a branch, run `npm run maps -- its-id` to draw its street map.
 - `whatsapp` stays `null` until the number is confirmed to use WhatsApp. Then enter digits only, with the country code.
@@ -90,7 +97,7 @@ The coastline and street maps come from OpenStreetMap. Its licence requires the 
 
 ### Banners and offers
 
-In `src/data/offers.ts`, `heroSlides` holds the home page banners and `offers` holds the promotions. Change the words, photo or order freely; the layout adapts. Use `active: false` to take an offer down and keep it for later. Weekend, Ramadan and seasonal offers are already there, switched off.
+In `src/data/offers.ts`, `heroSlides` holds the home page banners and `offers` holds the promotions. Change the words, photo or order freely; the layout adapts. Use `active: false` to take an offer down and keep it for later. An offer can also have a `price`, the `branches` it applies to, and `from` and `until` dates. After its last day it disappears by itself for visitors; run the deployment again to remove it from the page search engines read. Weekend, Ramadan and seasonal offers are already there, switched off.
 
 ### Replacing photos
 
@@ -183,7 +190,7 @@ public/            files published as they are: logo, generated images, CNAME, r
 scripts/           image conversion and static page generation
 src/config/        business details and page list
 src/lib/           ordering links, published branches and map links
-src/data/          menu, offers, branches, gallery, photo descriptions
+src/data/          menu, category pages, offers, branches, gallery, photo descriptions
 src/components/    small shared parts
 src/sections/      home page sections
 src/layouts/       header, footer, page frame

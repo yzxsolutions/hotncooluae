@@ -1,11 +1,13 @@
 /** Used once per page by scripts/prerender.mjs to write the static HTML files. */
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
-import { pages, routes, type Route } from './config/pages'
+import { categoryPath, pages, routes, type Route } from './config/pages'
 import { site } from './config/site'
 import { allBranches, corporateOffice, type Branch } from './data/branches'
+import { categoryPages } from './data/categories'
+import { menu, type MenuCategory, type MenuItem } from './data/menu'
 import { branches, branchPath, branchTitle, office, placeUrl } from './lib/locations'
-import { photoSrcSet } from './components/Photo'
+import { HERO_SIZES, photoSrcSet } from './components/Photo'
 import { heroSlides } from './data/offers'
 
 export { routes, site }
@@ -41,6 +43,7 @@ export function headTags(page: Route) {
   if (id === 'notFound') return [...tags, '<meta name="robots" content="noindex">'].join('\n    ')
 
   tags.push(
+    '<meta name="robots" content="max-image-preview:large">',
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${site.name}">`,
@@ -59,7 +62,7 @@ export function headTags(page: Route) {
   )
   if (id === 'home') {
     tags.push(
-      `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="(width >= 64rem) 56vw, 100vw" imagesrcset="${photoSrcSet(heroSlides[0].photo, 'avif')}">`,
+      `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="${HERO_SIZES}" imagesrcset="${photoSrcSet(heroSlides[0].photo, 'avif')}">`,
     )
   }
   // "<" is escaped so that no text in the data can close the script element.
@@ -68,15 +71,34 @@ export function headTags(page: Route) {
 }
 
 const organizationId = `${site.url}/#organization`
+const menuId = `${site.url}${pages.menu.path}#menu`
 
 /**
  * Facts for search engines. Each page describes only what a visitor can see on
  * it, and only confirmed details are included.
  */
-function structuredData({ id, branch }: Route) {
+function structuredData({ id, branch, category }: Route) {
   const graph: object[] = [organization()]
   if (id === 'home') {
     graph.push({ '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.legalName, alternateName: [site.name, 'Hot N Cool Cafe'], url: `${site.url}/`, inLanguage: site.lang, publisher: { '@id': organizationId } })
+  }
+  if (id === 'menu') {
+    graph.push({
+      '@type': 'Menu',
+      '@id': menuId,
+      name: `${site.name} menu`,
+      url: site.url + pages.menu.path,
+      inLanguage: site.lang,
+      publisher: { '@id': organizationId },
+      hasMenuSection: menu.map(menuSection),
+    })
+  }
+  if (category) {
+    graph.push({ ...menuSection(category), isPartOf: { '@id': menuId } }, breadcrumbs([
+      ['Home', pages.home.path],
+      ['Menu', pages.menu.path],
+      [category.name, categoryPath(category.id)],
+    ]))
   }
   if (id === 'locations') graph.push(...branches.map(restaurant))
   if (branch) {
@@ -122,6 +144,29 @@ function restaurant(branch: Branch) {
       openingHoursSpecification: branch.hours.map(({ days, opens, closes }) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes })),
     }),
     parentOrganization: { '@id': organizationId },
+  }
+}
+
+/** The same section, with the same @id, on the menu page and on its own page. */
+function menuSection(category: MenuCategory) {
+  const url = site.url + categoryPath(category.id)
+  return {
+    '@type': 'MenuSection',
+    '@id': `${url}#section`,
+    name: category.name,
+    description: categoryPages[category.id].description,
+    url,
+    hasMenuItem: category.items.map(menuItem),
+  }
+}
+
+function menuItem(item: MenuItem) {
+  const offers = item.price === undefined ? [] : [item.price].flat().map((price) => ({ '@type': 'Offer', price, priceCurrency: 'AED' }))
+  return {
+    '@type': 'MenuItem',
+    name: item.name,
+    ...(item.description && { description: item.description }),
+    ...(offers.length > 0 && { offers: offers.length === 1 ? offers[0] : offers }),
   }
 }
 

@@ -1,7 +1,8 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { OrderButton } from '../components/OrderButton'
-import { Photo } from '../components/Photo'
+import { HERO_SIZES, Photo } from '../components/Photo'
+import { site } from '../config/site'
 import { heroSlides, type Tone } from '../data/offers'
 
 const fields: Record<Tone, string> = { hot: 'field-hot', cool: 'field-cool', paper: 'field-paper' }
@@ -22,28 +23,31 @@ export function Hero() {
     <section
       aria-roledescription="carousel"
       aria-label="Featured"
-      className="grid grid-cols-1 lg:h-[clamp(36rem,calc(100svh-var(--header-h)),56rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
+      className="grid grid-cols-1 lg:min-h-[clamp(36rem,calc(100svh-var(--header-h)),56rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
     >
       <div className="relative h-[36svh] min-h-64 overflow-hidden bg-navy-deep lg:order-2 lg:h-full">
         <Photo
           key={slide.id}
           name={slide.photo}
           focus={slide.focus}
-          sizes="(width >= 64rem) 56vw, 100vw"
+          sizes={HERO_SIZES}
           priority
-          className={`size-full object-cover ${fade}`}
+          className={`absolute inset-0 size-full object-cover ${fade}`}
         />
       </div>
 
-      <div className={`${fields[slide.tone]} flex flex-col justify-between gap-8 px-(--gutter) pt-9 pb-7 transition-colors duration-300 lg:pt-[clamp(2.5rem,9svh,7rem)]`}>
-        <div key={slide.id} aria-live="polite" className={fade}>
-          <h1 className="display text-hero lg:text-[clamp(4rem,7.6vw,9.5rem)]">
-            {slide.headline.map((line) => <span key={line} className="block">{line}</span>)}
-          </h1>
-          <p className="mt-6 max-w-md text-lead lg:mt-8">{slide.text}</p>
-          <div className="mt-8 flex flex-wrap gap-2.5 sm:gap-3">
-            <a href={slide.primary.href} className="btn">{slide.primary.label}</a>
-            <OrderButton className="btn btn-line" />
+      <div className={`${fields[slide.tone]} flex flex-col justify-between gap-8 px-(--gutter) pt-9 pb-7 transition-colors duration-300 lg:gap-6 lg:pt-[clamp(1.25rem,calc(17svh-6.4rem),5rem)]`}>
+        <div>
+          <h1 className="text-lead font-semibold">{site.name} Restaurant & Cafeteria UAE</h1>
+          <div key={slide.id} aria-live="polite" className={fade}>
+            <p className="display mt-4 text-hero lg:text-[clamp(4rem,7.6vw,9.5rem)]">
+              {slide.headline.map((line) => <span key={line} className="block">{line}</span>)}
+            </p>
+            <p className="mt-6 max-w-lg text-lead">{slide.text}</p>
+            <div className="mt-8 flex flex-wrap gap-2.5 lg:mt-6 sm:gap-3">
+              <a href={slide.primary.href} className="btn">{slide.primary.label}</a>
+              <OrderButton className="btn btn-line" />
+            </div>
           </div>
         </div>
 

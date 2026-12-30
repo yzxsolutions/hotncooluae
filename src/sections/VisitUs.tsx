@@ -5,7 +5,7 @@ import { whatsappLink } from '../lib/ordering'
 
 /** The main phone number, set large. */
 export function VisitUs({ heading: Heading = 'h2', title = 'Visit us' }: { heading?: 'h1' | 'h2'; title?: string }) {
-  const whatsapp = whatsappLink()
+  const whatsapp = site.whatsapp && whatsappLink(site.whatsapp)
   return (
     <section aria-labelledby="visit-title" className="section-y field-paper">
       <div className="wrap">

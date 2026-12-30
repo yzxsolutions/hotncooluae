@@ -1,17 +1,14 @@
-import { useSyncExternalStore } from 'react'
 import { navPages, pages } from '../config/pages'
 import { site } from '../config/site'
 import { branchesByEmirate, branchPath, office } from '../lib/locations'
 import { whatsappLink } from '../lib/ordering'
-
-const buildYear = new Date().getFullYear()
-const never = () => () => {}
+import { useToday } from '../lib/today'
 
 export function Footer() {
   // Built HTML carries the build year; the browser then corrects it, so the
   // line stays right in January without a new deployment.
-  const year = useSyncExternalStore(never, () => new Date().getFullYear(), () => buildYear)
-  const whatsapp = whatsappLink()
+  const year = useToday().slice(0, 4)
+  const whatsapp = site.whatsapp && whatsappLink(site.whatsapp)
 
   return (
     <footer className="field-cool">

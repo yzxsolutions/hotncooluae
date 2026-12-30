@@ -16,6 +16,8 @@ export default defineConfig(({ command, isSsrBuild }) => {
     base: '/',
     plugins: [react(), tailwindcss()],
     define: {
+      // Lets the browser first show what the built HTML shows, then update it.
+      __BUILD_DAY__: JSON.stringify(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dubai' })),
       __BRANCHES__: JSON.stringify(allBranches.filter(isVisible)),
       __OFFICE__: JSON.stringify(isVisible(corporateOffice) ? corporateOffice : null),
     },

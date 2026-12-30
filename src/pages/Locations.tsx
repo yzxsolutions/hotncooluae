@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BranchActions, PhoneNumbers } from '../components/BranchActions'
+import { BranchHours } from '../components/BranchHours'
 import { CoastMap } from '../components/CoastMap'
 import { CorporateOffice } from '../components/CorporateOffice'
 import type { Branch, Emirate } from '../data/branches'
@@ -99,6 +100,7 @@ function BranchEntry({ branch, onPoint }: { branch: Branch; onPoint: (id: string
           <address className="mt-2 text-ink-soft">
             {branch.street}<br />{[branch.area, branch.emirate].filter(Boolean).join(', ')}
           </address>
+          <BranchHours hours={branch.hours} className="mt-1" />
         </div>
         <div className="sm:pt-1.5"><PhoneNumbers place={branch} /></div>
       </div>
