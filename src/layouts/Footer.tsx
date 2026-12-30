@@ -1,4 +1,4 @@
-import { navPages, pages } from '../config/pages'
+import { footerPages } from '../config/pages'
 import { site } from '../config/site'
 import { branchesByEmirate, branchPath, office } from '../lib/locations'
 import { whatsappLink } from '../lib/ordering'
@@ -20,10 +20,10 @@ export function Footer() {
 
         <nav aria-label="Footer" className="md:col-span-3">
           <ul className="columns-2 gap-8 md:columns-1">
-            {[...navPages, pages.privacy].map((page) => (
+            {footerPages.map((page) => (
               <li key={page.path}>
                 <a href={page.path} className="inline-block py-1.5 hover:underline hover:underline-offset-4">
-                  {page.nav ?? 'Privacy Policy'}
+                  {page.nav ?? page.footer}
                 </a>
               </li>
             ))}

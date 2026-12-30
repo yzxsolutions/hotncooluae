@@ -30,6 +30,7 @@ export function Contact() {
             <li>{byPhone ? 'Call us with your order. We will confirm what is ready and what it costs.' : 'Send us your order. We will confirm what is ready and what it costs.'}</li>
             <li>Tell us about any allergies before you order, so the kitchen can advise you.</li>
           </ol>
+          <p className="mt-8"><a className="link font-semibold" href={pages.faq.path}>See common questions</a></p>
         </div>
       </section>
       <CorporateOffice />

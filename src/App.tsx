@@ -6,6 +6,7 @@ import { About } from './pages/About'
 import { BranchPage } from './pages/BranchPage'
 import { CategoryPage } from './pages/CategoryPage'
 import { Contact } from './pages/Contact'
+import { Faq } from './pages/Faq'
 import { Gallery } from './pages/Gallery'
 import { Home } from './pages/Home'
 import { Locations } from './pages/Locations'
@@ -22,6 +23,7 @@ const views: Record<PageId, ComponentType> = {
   locations: Locations,
   gallery: Gallery,
   contact: Contact,
+  faq: Faq,
   privacy: Privacy,
   notFound: NotFound,
 }

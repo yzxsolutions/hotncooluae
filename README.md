@@ -45,6 +45,7 @@ npm run maps       # after adding or moving a branch
 | Page addresses, titles and search descriptions | `src/config/pages.ts` |
 | Menu categories, dishes, prices, favourites | `src/data/menu.ts` |
 | Words on each category's own page, such as `/menu/burgers/` | `src/data/categories.ts` |
+| Common questions, on `/faq/` and the branch pages | `src/data/faq.ts` |
 | Home page banners and offers | `src/data/offers.ts` |
 | Branches and corporate office | `src/data/branches.ts` |
 | Gallery | `src/data/gallery.ts` |
@@ -88,6 +89,7 @@ All five branches and the corporate office were approved in December 2026. If no
 - `google` holds the branch's own Google Maps listing. Its `placeId` makes Get Directions open that exact branch. Find an ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
 - `id` is the page address. Do not change it once the page is published.
 - `about`, `gettingHere`, `ordering`, `title`, `description` and `nearby` must be specific to the branch. Copying them between branches harms search results.
+- `landmarks` is the "Is it near …?" question on the branch page. Its places must also be in `nearby`.
 - `hours` stays `null` until management confirms them. Then, for example: `hours: [{ days: ['Saturday', 'Sunday'], opens: '10:00', closes: '02:00' }]`.
 - After adding a branch, run `npm run maps -- its-id` to draw its street map.
 - `whatsapp` stays `null` until the number is confirmed to use WhatsApp. Then enter digits only, with the country code.

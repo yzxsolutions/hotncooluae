@@ -1,6 +1,6 @@
 # SEO report: hotncool.ae
 
-30 December 2026. **These changes are not deployed yet.** Results come from the production build on a local server that behaves like GitHub Pages, unless stated otherwise.
+30 December 2026. Results come from the production build on a local server that behaves like GitHub Pages, unless stated otherwise.
 
 This work helps Google read the site and match it to more searches. It does not show how the site ranks. Search Console will show that in the weeks after launch.
 
@@ -111,7 +111,6 @@ Also tested in Chrome: 24 pages at four screen widths, with no errors, broken im
 | What | Why |
 | --- | --- |
 | **Real photos** of the food and restaurants | Every photo is a licensed stand-in, including those on the new pages |
-| **Dine-in, takeaway and delivery** at each branch | Not confirmed, so branch pages only say to ask |
 | Whether every branch serves the whole menu | Pages tell customers to ask what is ready |
 | Whether the shawarma is chicken | The menu does not say, so the page does not claim it |
 | WhatsApp numbers for the other four branches | Only Al Jurf is confirmed |
@@ -154,3 +153,22 @@ The listings were not checked again for this report. From the earlier review:
 4. Check whether these listings belong to the company, and claim or report them: "Hot N Cool Corner Restaurant" (1st St), "Hot N Cool Restaurant" (Khalid Bin Al Waleed Road), "Hot n Cool Near Baniyas Metro station and Hayat place hotel" (Baniyas Road).
 5. Oud Metha and Al Ras are closed. If either still has a listing, mark it **Permanently closed**. "Hot N Cool Corner Restaurant" may be the Oud Metha one, and Google shows it as open 24 hours.
 6. Keep opening hours the same as on the website: Muweilah 10 AM to 2 AM, the other four open 24 hours. Add real photos and reply to reviews.
+
+## 11. Answers for search and AI assistants (AEO)
+
+This makes facts easy to quote. It does not guarantee that Google, ChatGPT or others will quote them.
+
+- **New page, `/faq/`:** "Common Questions: Hours, Prices & Orders | Hot N Cool UAE". It is linked from the footer, Contact and every branch page. The sitemap now lists 25 pages.
+- **Branch pages:** three questions each, on opening hours, a nearby landmark and how to order.
+- **About and Home:** both now say how many branches there are, where they are and when they open.
+- **Confirmed by the business on 30 December 2026 and now stated:** the food is halal, it has been open since 1991, and every branch does dine-in, takeaway and delivery.
+- Hours, phone numbers, distances and prices in the answers come from `branches.ts` and `menu.ts`, so they change with them. The wording is in `src/data/faq.ts`.
+- **Left out on purpose:** `llms.txt`, which Google says its search does not need, and FAQ structured data, which is unlikely to bring a special display.
+
+Needed from the business before these can be answered:
+
+| Question | Why it is missing |
+| --- | --- |
+| Which delivery apps, with links | Not supplied |
+| Parking and family seating | Not confirmed |
+| Social profiles | They would also link the company to its official accounts in the structured data |

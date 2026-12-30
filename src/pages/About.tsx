@@ -1,13 +1,24 @@
 import { OrderButton } from '../components/OrderButton'
 import { Photo } from '../components/Photo'
 import { pages } from '../config/pages'
+import { site } from '../config/site'
+import { whenWeAreOpen, whereWeAre } from '../lib/facts'
+import { branches } from '../lib/locations'
 import { Values } from '../sections/Story'
 
 export function About() {
   return (
     <>
       <div className="wrap grid items-end gap-x-10 gap-y-10 pt-12 pb-(--section) md:grid-cols-12 lg:pt-20">
-        <h1 className="display text-hero md:col-span-8 lg:text-[clamp(5rem,10vw,12rem)]">More Than Just a Meal.</h1>
+        <div className="md:col-span-8">
+          <h1 className="display text-hero lg:text-[clamp(5rem,10vw,12rem)]">More Than Just a Meal.</h1>
+          <p className="mt-8 max-w-2xl text-lead">{site.name} is a restaurant and cafeteria in the UAE, open since {site.founded}. We serve burgers, club sandwiches, shawarma, charcoal-grilled chicken, biriyani and fresh juices.{site.halal && ' All our food is halal.'}</p>
+          {branches.length > 0 && (
+            <p className="mt-4 max-w-2xl text-lead text-ink-soft">
+              {whereWeAre} {whenWeAreOpen} <a href={pages.locations.path} className="link">Find your branch</a>
+            </p>
+          )}
+        </div>
         <img
           src="/images/brand/hotncool-logo.svg"
           alt="Hot N Cool logo, with the name in English and Arabic"

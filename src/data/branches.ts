@@ -60,6 +60,8 @@ export interface Branch extends Place {
   description: string
   /** Well-known places within 900 metres, from OpenStreetMap. Numbered on the branch's street map. */
   nearby: (Position & { name: string })[]
+  /** What people near this branch ask: the names must be in `nearby`, which gives the distances. */
+  landmarks: { question: string; places: string[] }
   /** Digits only with country code, e.g. '971500000000'. Only for a number confirmed to use WhatsApp. */
   whatsapp: string | null
 }
@@ -93,6 +95,7 @@ export const allBranches: Branch[] = [
     ordering: 'This branch has a landline and a mobile, and is open day and night. If you are shopping in the souk, call first and collect your order on the way out.',
     title: 'Hot N Cool Gold Souk Extension | Cafeteria in Deira, Dubai',
     description: 'Hot N Cool Gold Souk Extension is a 24-hour cafeteria opposite RAK Bank in Deira, Dubai, near the Gold Souk. Phone numbers, menu, map and directions.',
+    landmarks: { question: 'Is it near the Deira Gold Souk?', places: ['Deira Gold Souk', 'Gold Souq metro station'] },
     nearby: [
       { name: 'Women’s Museum', lat: 25.27182, lng: 55.2987 },
       { name: 'Deira Gold Souk', lat: 25.27005, lng: 55.29808 },
@@ -118,6 +121,7 @@ export const allBranches: Branch[] = [
     ordering: 'We are open day and night, so an early breakfast tea and a late burger are both fine. Our Gold Souk Extension branch is less than a kilometre away if it suits you better.',
     title: 'Hot N Cool Baniyas | 24-Hour Restaurant in Deira, Dubai',
     description: 'Hot N Cool Baniyas is a 24-hour restaurant on Baniyas Square Road, Al Rigga, Deira, near Baniyas Square metro station. Phone number, menu and directions.',
+    landmarks: { question: 'Is there a metro station nearby?', places: ['Baniyas Square metro station'] },
     nearby: [
       { name: 'Baniyas Square metro station', lat: 25.26917, lng: 55.30761 },
       { name: 'Al Sabkha abra station', lat: 25.26708, lng: 55.30354 },
@@ -141,6 +145,7 @@ export const allBranches: Branch[] = [
     ordering: 'The kitchen is open from 10 AM to 2 AM every day. Outside those hours, the nearest Hot N Cool that is open is Al Taawun, which does not close.',
     title: 'Hot N Cool Muweilah | Cafeteria in Muwaileh, Sharjah',
     description: 'Hot N Cool Muweilah is in Muwaileh Commercial, Sharjah, near Muwaileh Park. Open 10 AM to 2 AM. Call +971 6 522 2866 to order, or get directions.',
+    landmarks: { question: 'Is it near City Centre Al Zahia?', places: ['City Centre Al Zahia', 'Lulu Hypermarket'] },
     nearby: [
       { name: 'Sharjah Coop', lat: 25.31032, lng: 55.4559 },
       { name: 'Muwaileh Park', lat: 25.30885, lng: 55.45713 },
@@ -167,6 +172,7 @@ export const allBranches: Branch[] = [
     ordering: 'This is our 24-hour branch in Sharjah, so it is the one to call after Muweilah closes at 2 AM. Use the mobile number or the landline.',
     title: 'Hot N Cool Al Taawun | 24-Hour Restaurant in Sharjah',
     description: 'Hot N Cool Al Taawun is a 24-hour restaurant on Al Taawun Street, Sharjah, near Al Arab Mall and Ansar Mall. Phone numbers, menu and directions.',
+    landmarks: { question: 'Is it near Al Arab Mall?', places: ['Al Arab Mall', 'Ansar Mall'] },
     nearby: [
       { name: 'Al Arab Mall', lat: 25.30895, lng: 55.36897 },
       { name: 'Ansar Mall', lat: 25.30257, lng: 55.36901 },
@@ -191,6 +197,7 @@ export const allBranches: Branch[] = [
     ordering: 'This branch takes orders on WhatsApp as well as by phone, at any hour.',
     title: 'Hot N Cool Al Jurf | 24-Hour Restaurant in Ajman',
     description: 'Hot N Cool Al Jurf is a 24-hour restaurant opposite Ajman Court, near Ajman University. Order by phone or WhatsApp, see the menu and get directions.',
+    landmarks: { question: 'Is it near Ajman University?', places: ['Ajman University', 'Hani Mall'] },
     nearby: [
       { name: 'Hani Mall', lat: 25.40505, lng: 55.50783 },
       { name: 'Ajman University', lat: 25.41253, lng: 55.50663 },

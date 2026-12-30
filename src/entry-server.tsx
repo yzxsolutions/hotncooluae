@@ -119,6 +119,7 @@ function organization() {
     url: `${site.url}/`,
     logo: `${site.url}/images/brand/hotncool-logo.svg`,
     telephone: site.phone.href.replace('tel:', ''),
+    foundingDate: String(site.founded),
     ...(site.email && { email: site.email }),
     ...(site.social.length > 0 && { sameAs: site.social.map((profile) => profile.url) }),
     ...(office && { address: postalAddress(office) }),

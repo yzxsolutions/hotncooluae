@@ -1,9 +1,12 @@
 import { BranchActions, PhoneNumbers } from '../components/BranchActions'
 import { BranchHours } from '../components/BranchHours'
 import { Breadcrumb } from '../components/Breadcrumb'
+import { Questions } from '../components/Questions'
 import { OrderButton } from '../components/OrderButton'
 import { categoryPath, pages } from '../config/pages'
+import { site } from '../config/site'
 import type { Branch } from '../data/branches'
+import { branchQuestions } from '../data/faq'
 import { menu } from '../data/menu'
 import { distance, metresBetween, onMap } from '../lib/geo'
 import { branches, branchPath, branchTitle } from '../lib/locations'
@@ -36,7 +39,7 @@ export function BranchPage({ branch }: { branch: Branch }) {
             </address>
             <PhoneNumbers place={branch} />
             <BranchHours hours={branch.hours} />
-            <p className="text-ink-soft">Ask about takeaway and delivery when you call. Charges are extra.</p>
+            <p className="text-ink-soft">Dine-in, takeaway and delivery. Takeaway and delivery charges are extra.{site.halal && ' All our food is halal.'}</p>
           </div>
           <div className="mt-7"><BranchActions branch={branch} /></div>
           {!branch.hours && <p className="mt-5 text-sm text-ink-soft">Call before you set out to check today’s opening hours.</p>}
@@ -97,6 +100,12 @@ export function BranchPage({ branch }: { branch: Branch }) {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section aria-labelledby="questions" className="wrap pt-(--section)">
+        <h2 id="questions" className="display text-title">Common questions</h2>
+        <Questions items={branchQuestions(branch)} className="mt-8 md:grid-cols-3" />
+        <a href={pages.faq.path} className="link mt-8 inline-block py-1 font-semibold">More questions and answers</a>
       </section>
 
       <section aria-labelledby="other-branches" className="wrap section-y">

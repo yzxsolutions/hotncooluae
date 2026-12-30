@@ -5,7 +5,7 @@ import { branches, branchPath } from '../lib/locations'
 
 /** Every public page: its address, its place in the menu and its search listing. */
 export type PageId =
-  | 'home' | 'menu' | 'about' | 'offers' | 'locations' | 'gallery' | 'contact' | 'privacy' | 'notFound'
+  | 'home' | 'menu' | 'about' | 'offers' | 'locations' | 'gallery' | 'contact' | 'faq' | 'privacy' | 'notFound'
 
 export interface PageMeta {
   path: string
@@ -13,6 +13,8 @@ export interface PageMeta {
   description: string
   /** Label in the header navigation. Pages without one are not listed there. */
   nav?: string
+  /** Label in the footer, for pages that are not in the header */
+  footer?: string
   /** Left out of the site: no file, no links, not in the sitemap */
   hidden?: boolean
 }
@@ -69,8 +71,16 @@ export const pages: Record<PageId, PageMeta> = {
     description:
       'Call Hot N Cool UAE on +971 6 522 2866 to order, ask about today’s menu, or find the phone number of your nearest branch.',
   },
+  faq: {
+    path: '/faq/',
+    footer: 'Common questions',
+    title: 'Common Questions: Hours, Prices & Orders | Hot N Cool UAE',
+    description:
+      'Which Hot N Cool branches are open 24 hours, whether the food is halal, what a biriyani costs, and how to order for delivery in Dubai, Sharjah and Ajman.',
+  },
   privacy: {
     path: '/privacy-policy/',
+    footer: 'Privacy Policy',
     title: 'Privacy Policy | Hot N Cool UAE',
     description: 'How the Hot N Cool UAE website handles information about its visitors.',
   },
@@ -82,6 +92,8 @@ export const pages: Record<PageId, PageMeta> = {
 }
 
 export const navPages = Object.values(pages).filter((page) => page.nav && !page.hidden)
+
+export const footerPages = Object.values(pages).filter((page) => (page.nav || page.footer) && !page.hidden)
 
 export const categoryPath = (id: CategoryId) => `${pages.menu.path}${categoryPages[id].slug}/`
 

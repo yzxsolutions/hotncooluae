@@ -17,6 +17,8 @@ interface SiteConfig {
   orderUrl: string | null
   email: string | null
   menuVerified: boolean
+  founded: number
+  halal: boolean
   cuisines: string[]
   analyticsId: string | null
   social: { network: SocialNetwork; handle: string; url: string }[]
@@ -54,6 +56,10 @@ export const site: SiteConfig = {
 
   // Set to true once src/data/menu.ts matches the menu in the restaurant.
   menuVerified: true,
+
+  // The next two were confirmed by the restaurant in December 2026. The year is also in the logo.
+  founded: 1991,
+  halal: true,
 
   // Kinds of food, for search engines, taken from the menu.
   cuisines: ['Sandwiches', 'Burgers', 'Grill', 'Juices', 'Fast food', 'Kerala', 'Indian', 'Middle Eastern'],
