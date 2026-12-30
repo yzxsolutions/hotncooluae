@@ -27,7 +27,7 @@ export const heroSlides: HeroSlide[] = [
     id: 'welcome',
     label: 'Welcome',
     headline: ['Good Food.', 'Great Moments.'],
-    text: 'Sandwiches, burgers and charcoal-grilled chicken, with a fresh juice on the side. Made to order at Hot N Cool.',
+    text: 'Freshly prepared burgers, club sandwiches, shawarma, biriyani, charcoal-grilled chicken and fresh juices, across Dubai, Sharjah and Ajman.',
     photo: 'grill-smoke',
     focus: '60% 70%',
     tone: 'hot',
@@ -41,7 +41,7 @@ export const heroSlides: HeroSlide[] = [
     photo: 'burger-crispy',
     focus: '50% 60%',
     tone: 'cool',
-    primary: { label: 'See the Burgers', href: '/menu/#burgers' },
+    primary: { label: 'See the Burgers', href: '/menu/burgers/' },
   },
   {
     id: 'juices',
@@ -51,7 +51,7 @@ export const heroSlides: HeroSlide[] = [
     photo: 'juices-plate',
     focus: '50% 55%',
     tone: 'paper',
-    primary: { label: 'See the Juices', href: '/menu/#fresh-juices' },
+    primary: { label: 'See the Juices', href: '/menu/fresh-juices/' },
   },
 ]
 
@@ -62,6 +62,13 @@ export interface Offer {
   when: string
   text: string
   dishes?: string[]
+  /** AED. Only a price the restaurant has confirmed */
+  price?: number
+  /** Branch ids from src/data/branches.ts, e.g. ['baniyas']. Leave out when every branch has the offer. */
+  branches?: string[]
+  /** First and last day, e.g. '2027-02-01'. Shown with the offer, which disappears by itself after the last day. */
+  from?: string
+  until?: string
   photo: PhotoName
   tone: Tone
   /** Shown on the Home page as well as the Offers page */
@@ -112,4 +119,6 @@ export const offers: Offer[] = [
   },
 ]
 
-export const activeOffers = offers.filter((offer) => offer.active)
+/** Dates are compared as text, which works because they are written year first. */
+export const offersOn = (day: string) =>
+  offers.filter((offer) => offer.active && (!offer.from || offer.from <= day) && (!offer.until || day <= offer.until))

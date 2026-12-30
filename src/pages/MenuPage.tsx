@@ -1,8 +1,9 @@
 import { Search, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { OrderButton } from '../components/OrderButton'
+import { Dish, PriceNote } from '../components/Dish'
+import { OrderFrom } from '../components/OrderBranches'
 import { Photo } from '../components/Photo'
-import { Price } from '../components/Price'
+import { categoryPath } from '../config/pages'
 import { site } from '../config/site'
 import { menu, type MenuCategory, type MenuItem } from '../data/menu'
 
@@ -10,7 +11,7 @@ const ALL = 'all'
 const sideText = { hot: 'text-red', cool: 'text-navy' }
 
 function matches(item: MenuItem, category: MenuCategory, words: string[]) {
-  const text = `${item.name} ${item.description ?? ''} ${category.name}`.toLowerCase()
+  const text = `${item.name} ${item.description ?? ''} ${category.name} ${category.alsoKnownAs ?? ''}`.toLowerCase()
   return words.every((word) => text.includes(word))
 }
 
@@ -63,7 +64,7 @@ export function MenuPage() {
     <>
       <div className="wrap flex flex-col gap-8 pt-12 pb-10 md:flex-row md:items-end md:justify-between lg:pt-20 lg:pb-14">
         <div>
-          <h1 className="display text-hero">Our menu</h1>
+          <h1 className="display text-hero">Hot N Cool menu</h1>
           <p className="mt-5 max-w-lg text-lead text-ink-soft">
             {site.menuVerified
               ? 'A selection from our full menu. Ask your branch for the rest.'
@@ -115,11 +116,7 @@ export function MenuPage() {
 
         {results.map((category, i) => <Category key={category.id} category={category} first={i === 0} />)}
 
-        {count > 0 && (
-          <p className="wrap pb-14 text-[0.9375rem] text-ink-soft">
-            Prices are in AED. Two prices are for two sizes or options. Takeaway and delivery charges are extra.
-          </p>
-        )}
+        {count > 0 && <div className="wrap pb-14"><PriceNote /></div>}
 
         {count === 0 && (
           <div className="wrap pt-6 pb-24">
@@ -130,54 +127,28 @@ export function MenuPage() {
         )}
       </div>
 
-      <section className="field-hot">
-        <div className="wrap flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
-          <h2 className="display text-title">Decided?</h2>
-          <OrderButton />
-        </div>
-      </section>
+      <OrderFrom title="Decided?" text="Call the branch nearest to you. Whoever answers can tell you what is ready and how long it will take." />
     </>
   )
 }
 
 function Category({ category, first }: { category: MenuCategory; first: boolean }) {
   return (
-    <section id={category.id} aria-labelledby={`${category.id}-title`} className="wrap scroll-mt-40 py-10 lg:py-14">
+    <section id={category.id} aria-labelledby={`${category.id}-title`} data-category={category.name} className="wrap scroll-mt-40 py-10 lg:py-14">
       <div className="grid gap-x-10 gap-y-6 md:grid-cols-12">
         <div className="settle aspect-3/2 overflow-hidden bg-navy-deep md:col-span-4 md:aspect-4/3 md:self-start">
           <Photo name={category.photo} focus={category.focus} priority={first} sizes="(width >= 48rem) 32vw, calc(100vw - 2.5rem)" className="size-full object-cover" />
         </div>
         <div className="md:col-span-8">
-          <h2 id={`${category.id}-title`} className={`display text-title ${sideText[category.side]}`}>{category.name}</h2>
+          <h2 id={`${category.id}-title`} className={`display text-title ${sideText[category.side]}`}>
+            <a href={categoryPath(category.id)} className="decoration-4 underline-offset-8 hover:underline">{category.name}</a>
+          </h2>
           <ul className="mt-6">
             {category.items.map((item) => <Dish key={item.id} item={item} />)}
           </ul>
+          <a href={categoryPath(category.id)} className="link mt-2 inline-block py-2 font-semibold">More about our {category.name.toLowerCase()}</a>
         </div>
       </div>
     </section>
-  )
-}
-
-function Dish({ item }: { item: MenuItem }) {
-  const soldOut = item.availability === 'sold-out'
-  return (
-    <li className="rule flex items-center justify-between gap-5 border-t py-5">
-      <div className={soldOut ? 'opacity-70' : ''}>
-        <h3 className="dish text-item">{item.name}</h3>
-        {item.description && <p className="mt-1 max-w-xl text-[0.9375rem] leading-normal text-ink-soft">{item.description}</p>}
-        {item.availability === 'sundays' && <p className="mt-1 text-sm font-semibold">Sundays only</p>}
-        {soldOut && <p className="mt-1 text-sm font-semibold">Sold out today</p>}
-      </div>
-      <div className="flex shrink-0 items-center gap-5">
-        <Price value={item.price} />
-        {!soldOut && (
-          <OrderButton
-            dish={item.name}
-            iconOnly
-            className="grid size-12 place-items-center border border-navy/30 transition-colors hover:border-red hover:bg-red hover:text-white"
-          />
-        )}
-      </div>
-    </li>
   )
 }

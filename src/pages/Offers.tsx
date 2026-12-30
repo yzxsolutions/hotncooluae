@@ -1,7 +1,9 @@
-import { activeOffers } from '../data/offers'
+import { offersOn } from '../data/offers'
+import { useToday } from '../lib/today'
 import { WidePoster } from '../sections/Campaigns'
 
 export function Offers() {
+  const activeOffers = offersOn(useToday())
   return (
     <>
       <div className="wrap pt-12 pb-12 lg:pt-20 lg:pb-16">

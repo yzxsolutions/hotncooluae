@@ -27,7 +27,7 @@ export function Gallery() {
       <GalleryGrid key={group} headingLevel="h2" items={gallery.filter((item) => group === 'All' || item.group === group)} />
 
       <div className="mt-12 max-w-3xl text-[0.9375rem] text-ink-soft">
-        <p>Photographs are serving suggestions. Your plate may be arranged differently.</p>
+        <p>Photographs are serving suggestions, not pictures of our branches. Your plate may be arranged differently.</p>
         <details className="mt-3">
           <summary className="link inline-block cursor-pointer py-2">Photography credits</summary>
           <ul className="mt-3 space-y-1.5">

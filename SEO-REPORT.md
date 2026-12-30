@@ -1,119 +1,156 @@
 # SEO report: hotncool.ae
 
-21 December 2026. Results are from the production build tested on a local server that behaves like GitHub Pages, unless stated otherwise.
+30 December 2026. **These changes are not deployed yet.** Results come from the production build on a local server that behaves like GitHub Pages, unless stated otherwise.
 
-This work makes the site ready to be crawled and indexed. It does not show that Google has indexed the site or ranks it for anything; Search Console will show that after launch.
+This work helps Google read the site and match it to more searches. It does not show how the site ranks. Search Console will show that in the weeks after launch.
 
-The site moved to hotncool.ae in December 2026. The live-site results below were measured on the previous domain.
+## Do these first
 
-- Sitemap: https://hotncool.ae/sitemap.xml
-- Robots: https://hotncool.ae/robots.txt
+1. **Turn on Enforce HTTPS.** `http://hotncool.ae/` currently opens without moving to `https://`, so the site is reachable at two addresses. In the GitHub repository, open **Settings → Pages** and tick **Enforce HTTPS**. An earlier version of this report said this redirect worked; on 30 December it did not.
+2. **Review the new wording.** The category introductions, the tips under "Before you order" and the "Getting here" text on branch pages are new. They use only the menu, the approved branch details and map distances, plus general descriptions of karak, zafran and falooda. Please have someone from the restaurant read them.
+3. **Point each Google Business Profile at its own page** (section 10).
 
-## Needs a decision or information from the business
+## 1. Already in place and kept
 
-| What | Why it matters | Where it goes |
-| --- | --- | --- |
-| **Photos of the restaurants and food** | Every food photo is a licensed stand-in. Branch pages have street maps, not photos | README, "Replacing photos" |
-| **Gold Souk landline**, +971 4 223 3394 | Approved by management, but Google lists only +971 56 393 3394. The two should match | Google Business Profile |
-| **Al Taawun phone**: +971 54 588 8322 (approved, and on Google) and +971 6 555 6663 (printed menu) | Both are shown. Call Now uses the first | `phones` in `src/data/branches.ts` |
-| Social profiles, email, WhatsApp for the other branches, ordering link | Not supplied, so left out | `src/config/site.ts` |
-| Google Analytics measurement ID | Analytics is built but switched off | `analyticsId` in `src/config/site.ts` |
+- A complete HTML file for every page, so nothing depends on JavaScript to be read
+- Canonical addresses, unique titles and descriptions, share tags, one H1 per page
+- Organization, WebSite, Restaurant and breadcrumb data
+- Branch pages with street maps and nearby places. All addresses, Place IDs, coordinates, phone numbers and hours are unchanged
+- AVIF and WebP photos in several sizes, lazy loading, fixed dimensions, a trimmed font
+- `robots.txt`, automatic sitemap, 404 page, `www` redirect, Search Console DNS record
+- Google Analytics, built but switched off, with a consent question
+- Every existing address, and menu links such as `/menu/#burgers`
 
-## What the audit found
+## 2. Found and fixed
 
 | Issue | Result |
 | --- | --- |
-| Branches had no pages, only `/locations/#…` links, which Google does not index separately | Five branch pages added |
-| "Call to Order" would ring the Sharjah branch from any page | On a branch's page it now rings that branch. Elsewhere it still rings 06 522 2866 |
-| Sitemap dates were the build date, not the date a page changed | Dates removed. Google ignores dates it finds unreliable |
-| Structured data listed dishes (Burgers, Shawarma) as cuisines, and described every branch on pages that did not need it | Corrected; each page describes only what it shows |
-| No WebSite or breadcrumb data | Added |
-| X/Twitter titles, descriptions and images were left to fall back | Written out on every page |
-| Some titles did not lead with the name people search for | Titles rewritten |
-| The font included weights and widths the site never uses | 90 KB reduced to 52 KB |
-| Menu photos downloaded one size too large on phones | Fixed |
+| Menu categories had no pages of their own to appear in search | 11 category pages |
+| The home page H1 was only the tagline | H1 is now "Hot N Cool Restaurant & Cafeteria UAE". The tagline looks the same as before |
+| Order buttons outside branch pages always rang the main line, which is the Sharjah branch and is closed from 2 AM to 10 AM | They now ask which branch to call, showing hours and numbers. The main line is still offered |
+| Searching the menu for "biryani" found nothing | It now finds biriyani, and other common spellings |
+| Opening hours were missing from the Locations, Home and Contact pages | Shown for every branch |
+| Branch pages shared the same order text | Each has its own directions and ordering advice, and lists other branches by distance |
+| Many phones (412 px wide) downloaded a main photo one size too large | Fixed on the home page and category pages. The home photo went from 41 KB to 22 KB on those phones |
+| The footer year would have caused a script error for visitors after New Year | Fixed |
+| Offers could not show a price, branch or dates | They can now, and disappear after their last day |
+| The gallery did not say its photos are not of the branches | It now does |
 
-Already correct, and left alone: a real HTML file for every page, canonical addresses, language attributes, one H1 per page, alt text, image dimensions, AVIF and WebP images, lazy loading, favicon, `robots.txt`, `CNAME`, no `noindex` except on the 404 page. On the live site: unknown addresses return a real 404, `/menu` redirects to `/menu/`, and `http`, `www` and the old `yzxsolutions.github.io/hotncooluae/` address all redirect to https://hotncool.ae.
+## 3. Files changed
 
-## What was added
+- **Content:** `src/data/categories.ts` (new), `branches.ts`, `menu.ts` (search spellings only; no dish or price changed), `offers.ts`, `gallery.ts`
+- **Pages:** `src/pages/CategoryPage.tsx` (new), `MenuPage`, `BranchPage`, `Locations`, `Offers`, `Gallery`, `src/config/pages.ts`
+- **Ordering:** `src/components/OrderDialog.tsx` and `OrderBranches.tsx` (new), `OrderButton.tsx`, `src/lib/ordering.ts`
+- **Shared parts:** `Dish.tsx`, `Breadcrumb.tsx`, `src/lib/hours.ts`, `src/lib/today.ts` (new), `Photo`, `BranchHours`, `BranchDirectory`, `Hero`, `Campaigns`, `ExploreMenu`, `VisitUs`, `Footer`, `Layout`
+- **Search data, analytics and checks:** `src/entry-server.tsx`, `src/lib/analytics.ts`, `scripts/check.mjs`, `vite.config.ts`
 
-- **Branch pages** at `/locations/<branch>/`: address, phone numbers, directions, a paragraph written for that branch, a street map, nearby places with distances, menu links, other branches and breadcrumbs. Landmarks and streets come from OpenStreetMap. There are no pages for areas without a branch. Oud Metha and Al Ras are closed, confirmed by the business in December 2026, so they are left out.
-- **Opening hours support**: once `hours` is filled in, the page and the structured data both show them.
-- **Google Analytics 4, switched off.** With a measurement ID it asks for consent first and loads nothing from Google until the visitor accepts. Events: `call_now`, `whatsapp_click`, `order_now`, `get_directions`, `view_menu`, `view_branch`. They carry a page address and branch name, never customer details. The Privacy Policy changes to match.
-- **`npm run check`**: checks titles, descriptions, canonicals, headings, alt text, internal links, structured data syntax, sitemap and robots. It runs before every deployment and stops it if something is wrong.
+## 4. Pages and titles
 
-## Page titles and descriptions
+The 11 pages under `/menu/` are new. The sitemap lists all 24.
 
-| Page | Title | Description |
-| --- | --- | --- |
-| `/` | Hot N Cool UAE \| Restaurant in Dubai, Sharjah & Ajman | Hot N Cool serves Kerala-style biriyani, shawarma, burgers, grilled chicken and fresh juices in Dubai, Sharjah and Ajman. See the menu and find your nearest branch. |
-| `/menu/` | Hot N Cool Menu \| Biriyani, Shawarma, Burgers & Juices | Browse the Hot N Cool menu: biriyani, shawarma, burgers, charcoal grill, broasted chicken, pizza, fresh juices, shakes, falooda and karak tea, with prices in AED. |
-| `/offers/` | Offers & Specials \| Hot N Cool UAE | See the current specials at Hot N Cool UAE, including combos with something crispy, a side and a cold drink. Call to hear what is on today. |
-| `/locations/` | Hot N Cool Locations \| Dubai, Sharjah & Ajman | Find your nearest Hot N Cool restaurant in Dubai, Sharjah or Ajman. Addresses, phone numbers and directions for every branch. |
-| `/locations/gold-souk-extension/` | Hot N Cool Gold Souk Extension, Dubai \| Phone & Directions | Hot N Cool Gold Souk Extension is opposite RAK Bank in Deira, Dubai, near the Gold Souk. Address, phone numbers, street map and directions. |
-| `/locations/baniyas/` | Hot N Cool Baniyas, Dubai \| Phone & Directions | Find Hot N Cool Baniyas on Baniyas Square Road, Al Rigga, Deira, close to Baniyas Square metro station. Phone number, street map and directions. |
-| `/locations/muweilah/` | Hot N Cool Muweilah, Sharjah \| Phone & Directions | Hot N Cool Muweilah is in Muwaileh Commercial, Sharjah, near Muwaileh Park. Call +971 6 522 2866 to order, or get directions to the restaurant. |
-| `/locations/al-taawun/` | Hot N Cool Al Taawun, Sharjah \| Phone & Directions | Hot N Cool Al Taawun is on Al Taawun Street, Al Khalidiya District, Sharjah, near Al Arab Mall and Ansar Mall. Phone number and directions. |
-| `/locations/al-jurf/` | Hot N Cool Al Jurf, Ajman \| Phone & Directions | Hot N Cool Al Jurf is opposite Ajman Court in Ajman, near Ajman University, and open 24 hours. Phone, WhatsApp, street map and directions. |
-| `/about/` | About Hot N Cool \| Hot Meals & Fresh Juices in the UAE | Hot N Cool is a UAE restaurant and cafeteria serving hot meals and cold drinks under one roof. Read about what we cook and how we like to serve it. |
-| `/gallery/` | Food Gallery \| Hot N Cool UAE | Biriyani, burgers, shawarma, grilled chicken, juices and desserts: a look at the food behind Hot N Cool UAE. |
-| `/contact/` | Contact Hot N Cool \| Phone Numbers & Ordering | Call Hot N Cool UAE on +971 6 522 2866 to order, ask about today’s menu, or find the phone number of your nearest branch. |
-| `/privacy-policy/` | Privacy Policy \| Hot N Cool UAE | How the Hot N Cool UAE website handles information about its visitors. |
-
-## Structured data (JSON-LD)
-
-| Page | Types |
+| Page | Title |
 | --- | --- |
-| Every page except 404 | Organization |
-| Home | also WebSite |
-| Locations | also Restaurant, for each branch |
-| Branch pages | also Restaurant and BreadcrumbList |
+| `/` | Hot N Cool UAE \| Restaurants in Dubai, Sharjah & Ajman |
+| `/menu/` | Hot N Cool Menu & Prices \| Burgers, Shawarma, Biriyani, Juices |
+| `/about/` | About Hot N Cool \| Grill, Burgers & Fresh Juices in the UAE |
+| `/offers/` | Offers & Specials \| Hot N Cool UAE |
+| `/locations/` | Hot N Cool Locations \| Dubai, Sharjah & Ajman |
+| `/gallery/` | Food Gallery \| Hot N Cool UAE |
+| `/contact/` | Contact Hot N Cool \| Phone Numbers & Ordering |
+| `/privacy-policy/` | Privacy Policy \| Hot N Cool UAE |
+| `/locations/gold-souk-extension/` | Hot N Cool Gold Souk Extension \| Cafeteria in Deira, Dubai |
+| `/locations/baniyas/` | Hot N Cool Baniyas \| 24-Hour Restaurant in Deira, Dubai |
+| `/locations/muweilah/` | Hot N Cool Muweilah \| Cafeteria in Muwaileh, Sharjah |
+| `/locations/al-taawun/` | Hot N Cool Al Taawun \| 24-Hour Restaurant in Sharjah |
+| `/locations/al-jurf/` | Hot N Cool Al Jurf \| 24-Hour Restaurant in Ajman |
+| `/menu/burgers/` | Zinger, Chicken & Angus Burgers \| Hot N Cool UAE |
+| `/menu/sandwiches/` | Club Sandwiches & Chicken Wraps \| Hot N Cool UAE |
+| `/menu/charcoal-grill/` | Charcoal Grilled Chicken & Mixed Grill \| Hot N Cool UAE |
+| `/menu/shawarma/` | Shawarma & Filled Paratha \| Hot N Cool UAE |
+| `/menu/broasted-chicken/` | Broasted Chicken Meals \| Hot N Cool UAE |
+| `/menu/pizza/` | Pizza Menu & Prices \| Hot N Cool UAE |
+| `/menu/biriyani/` | Chicken & Mutton Biriyani (Biryani) \| Hot N Cool UAE |
+| `/menu/tea-coffee/` | Karak Tea, Zafran Tea & Coffee \| Hot N Cool UAE |
+| `/menu/fresh-juices/` | Fresh Fruit Juices \| Hot N Cool UAE |
+| `/menu/milkshakes/` | Milkshakes: Oreo, Lotus & Chocolate \| Hot N Cool UAE |
+| `/menu/desserts/` | Falooda, Crepes & Desserts \| Hot N Cool UAE |
 
-Each Restaurant has a name, address, phone, coordinates, map link, menu link and cuisines. Muweilah is marked as open 10 AM to 2 AM, the others as open 24 hours. There are no ratings, reviews or prices. The image is the brand's share image, because there are no branch photos yet.
+Each category page has an introduction, dishes and prices, photos, tips, every branch with its number, related categories and breadcrumbs. Dishes and prices come from `src/data/menu.ts` only.
 
-## Test results
+## 5. Structured data
 
-Lighthouse, one run per page. The mobile test simulates a mid-range phone on slow 4G.
+- **Menu page:** Menu, with 11 sections and 66 dishes with prices in AED
+- **Category pages:** MenuSection and BreadcrumbList
+- **Branch pages and Locations:** Restaurant, with the same ID in both places
+- Nothing about ratings, reviews or price ranges
+- The Schema Markup Validator found 0 errors and 0 warnings on five pages: Home, Menu, Burgers, Locations and Muweilah
+- **Not done:** Google's Rich Results Test, which needs the pages to be live. Of this data, Google shows breadcrumbs and restaurant details in results. Menu data helps it understand the page but has no special display.
 
-| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | Blocking time |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Home, mobile | 97 | 100 | 100 | 100 | **2.7 s** | 0 | 40 ms |
-| Menu, mobile | 98 | 100 | 100 | 100 | 2.4 s | 0 | 0 ms |
-| Locations, mobile | 100 | 100 | 100 | 100 | 1.9 s | 0 | 0 ms |
-| Muweilah branch, mobile | 100 | 100 | 100 | 100 | 1.9 s | 0 | 0 ms |
+## 6. Performance
 
-- **The home page misses the 2.5 s LCP target by 0.2 s** in this simulation.
-- Before the font, script and photo changes, Home measured 2.8 s and Menu 2.9 s. Those runs shared the machine with other tests, so treat them as approximate.
-- INP can only be measured with real visitors. Blocking time is the closest lab figure.
-- `npm run check`: 14 pages, no problems.
-- Chrome, Safari's engine (WebKit) and Firefox: 832 checks passed, none failed. They cover direct loading, refresh, console errors, images, overflow, menus and filters. Chrome also covers widths from 320 to 1920 px, every internal link and automated accessibility tests.
-- Structured data was checked for valid syntax, not with Google's Rich Results Test, which needs the pages to be live.
+Lighthouse on a simulated mid-range phone with slow 4G. Typical of two or three runs each.
 
-## Remaining limits
+| Page | Score before | Score after | LCP before | LCP after |
+| --- | --- | --- | --- | --- |
+| Home | 97 | 97 | 2.6 s | **2.6 s** |
+| Menu | 99 | 99 | 2.1 s | 2.2 s |
+| Muweilah branch | 100 | 99 | 1.9 s | 2.1 s |
+| Locations | not measured | 99 to 100 | not measured | 2.0 s |
+| Burgers | new | 99 | new | 2.1 s |
+| Biriyani | new | 98 to 99 | new | 2.3 s |
 
-- Image files keep short descriptive names such as `burger-crispy`. Names like `hot-n-cool-chicken-shawarma` should wait for real photos, since these are not photos of Hot N Cool's food.
-- The site is in English only. The layout supports right-to-left, but there are no Arabic pages or `hreflang` tags until there is a full translation.
-- React makes up most of the JavaScript (97 KB compressed). It loads at low priority and the pages can be read without it.
+- Accessibility, best practices and SEO scored 100 on every page. Layout shift was 0.
+- **Home misses the 2.5 s LCP target by about 0.1 s in this simulation.** The cause is the JavaScript. Two ways of loading it later were tried, gave no reliable gain, and were removed.
+- The script grew from 98 KB to 103 KB compressed, for the new pages and the branch chooser.
+- INP can only be measured with real visitors.
 
-## Google Search Console
+Also tested in Chrome: 24 pages at four screen widths, with no errors, broken images or sideways scrolling, and no automated accessibility faults at the two widths checked. The branch chooser, old menu links, menu search, the 404 page and reading without JavaScript all work. Safari and Firefox were not tested this time.
 
-1. Open https://search.google.com/search-console and choose **Add property → Domain**, then enter `hotncool.ae`.
-2. Copy the TXT record it gives you. In Hostinger, open the domain's DNS records, choose TXT, name `@`, and paste it. Leave the other records alone.
-3. Back in Search Console, choose **Verify**. It can take a few hours.
-4. Under **Sitemaps**, submit `https://hotncool.ae/sitemap.xml`.
-5. Use **URL inspection → Request indexing** for the home page, the menu, Locations and each branch page.
-6. Test a branch page at https://search.google.com/test/rich-results.
-7. After a few weeks, check **Pages** for indexing problems and **Performance** for searches.
+## 7. Needed from the business
 
-## Google Business Profile
+| What | Why |
+| --- | --- |
+| **Real photos** of the food and restaurants | Every photo is a licensed stand-in, including those on the new pages |
+| **Dine-in, takeaway and delivery** at each branch | Not confirmed, so branch pages only say to ask |
+| Whether every branch serves the whole menu | Pages tell customers to ask what is ready |
+| Whether the shawarma is chicken | The menu does not say, so the page does not claim it |
+| WhatsApp numbers for the other four branches | Only Al Jurf is confirmed |
+| Real offers, with price, branch and dates | Only the general combo message is live |
+| Google Analytics measurement ID | Goes in `analyticsId` in `src/config/site.ts`. The consent question and Privacy Policy text then appear by themselves |
+| Social profiles, email, ordering link | Left out until supplied |
+| **Arabic translation** | No Arabic pages were published, because no approved translation exists. They need checked text, Arabic dish names from the printed menu and an Arabic typeface. Language tags (`hreflang`) come with them |
 
-For local searches this matters more than anything on the website.
+## 8. Deploying
 
-1. Sign in at https://business.google.com with the company account and claim every branch listing.
-2. Set each listing's **website** to that branch's own page, for example `https://hotncool.ae/locations/muweilah/`, and its menu link to `https://hotncool.ae/menu/`.
-3. Make the name, address and phone match the website exactly. Listing names currently vary: "HOT N COOL Baniyas Br", "HOT N COOL - Jurf, Ajman", "Hot N Cool Al Taawun".
-4. Add the Gold Souk landline, or remove it from the website if it is not in use.
-5. **The corporate office is listed as a restaurant.** Change its category to Corporate office so customers do not go there to eat.
-6. Check whether these listings belong to the company, and claim or report them: "Hot N Cool Corner Restaurant" (1st St), "Hot N Cool Restaurant" (Khalid Bin Al Waleed Road), "Hot n Cool Near Baniyas Metro station and Hayat place hotel" (Baniyas Road).
-7. Oud Metha and Al Ras are closed. If either still has a listing, mark it **Permanently closed**. "Hot N Cool Corner Restaurant" may be the Oud Metha one, and Google shows it as open 24 hours.
-8. Keep opening hours the same as on the website: Muweilah 10 AM to 2 AM, the other four open 24 hours. Add real photos and reply to reviews.
+1. Run `npm run build && npm run preview` and review the site at http://localhost:4173.
+2. Commit, then push to `main`. GitHub Actions builds, checks and publishes it. A failed check stops the deployment.
+3. Open https://hotncool.ae/menu/burgers/ to confirm that the new pages are live.
+
+## 9. Google Search Console, after deploying
+
+1. The domain already has a Google verification record in its DNS. Leave it there.
+2. Under **Sitemaps**, submit `https://hotncool.ae/sitemap.xml` again.
+3. Use **URL inspection → Request indexing** for Home, Menu, the five branch pages and the main category pages. There is a daily limit, so spread them over a few days.
+4. Test a branch page and a category page at https://search.google.com/test/rich-results.
+5. After two to four weeks, check **Pages** for indexing problems and **Performance** for the searches that bring visitors.
+
+## 10. Google Business Profile
+
+For local searches this matters more than anything on the website. Set the menu link on every listing to `https://hotncool.ae/menu/`.
+
+| Listing | Website |
+| --- | --- |
+| HOT N COOL RESTAURANT - GOLD SOUK EXTENSION | https://hotncool.ae/locations/gold-souk-extension/ |
+| HOT N COOL Baniyas Br | https://hotncool.ae/locations/baniyas/ |
+| Hot N Cool Restaurant Muweilah | https://hotncool.ae/locations/muweilah/ |
+| Hot N Cool Al Taawun | https://hotncool.ae/locations/al-taawun/ |
+| HOT N COOL - Jurf, Ajman | https://hotncool.ae/locations/al-jurf/ |
+
+The listings were not checked again for this report. From the earlier review:
+
+1. Make the name, address and phone match the website exactly. Listing names currently vary: "HOT N COOL Baniyas Br", "HOT N COOL - Jurf, Ajman", "Hot N Cool Al Taawun".
+2. Add the Gold Souk landline, or remove it from the website if it is not in use.
+3. **The corporate office is listed as a restaurant.** Change its category to Corporate office so customers do not go there to eat.
+4. Check whether these listings belong to the company, and claim or report them: "Hot N Cool Corner Restaurant" (1st St), "Hot N Cool Restaurant" (Khalid Bin Al Waleed Road), "Hot n Cool Near Baniyas Metro station and Hayat place hotel" (Baniyas Road).
+5. Oud Metha and Al Ras are closed. If either still has a listing, mark it **Permanently closed**. "Hot N Cool Corner Restaurant" may be the Oud Metha one, and Google shows it as open 24 hours.
+6. Keep opening hours the same as on the website: Muweilah 10 AM to 2 AM, the other four open 24 hours. Add real photos and reply to reviews.

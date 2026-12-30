@@ -1,5 +1,6 @@
 import { branchesByEmirate, branchPath, directionsUrl } from '../lib/locations'
 import { PhoneNumbers } from './BranchActions'
+import { BranchHours } from './BranchHours'
 
 /** Every branch at a glance, one column per emirate. */
 export function BranchDirectory() {
@@ -17,6 +18,7 @@ export function BranchDirectory() {
                 <address className="mt-1.5 text-[0.9375rem] leading-normal text-(--muted)">
                   {[branch.street, branch.area].filter(Boolean).join(', ')}
                 </address>
+                <BranchHours hours={branch.hours} className="text-[0.9375rem]" />
                 <div className="mt-2 flex flex-wrap items-end justify-between gap-x-6">
                   <PhoneNumbers place={branch} />
                   <a href={directionsUrl(branch)} target="_blank" rel="noopener" className="link py-1" aria-label={`Get Directions: ${branch.name}`}>

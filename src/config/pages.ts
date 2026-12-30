@@ -1,5 +1,7 @@
 import type { Branch } from '../data/branches'
-import { branches, branchPath, branchTitle } from '../lib/locations'
+import { categoryPages } from '../data/categories'
+import { menu, type CategoryId, type MenuCategory } from '../data/menu'
+import { branches, branchPath } from '../lib/locations'
 
 /** Every public page: its address, its place in the menu and its search listing. */
 export type PageId =
@@ -19,23 +21,23 @@ export const pages: Record<PageId, PageMeta> = {
   home: {
     path: '/',
     nav: 'Home',
-    title: 'Hot N Cool | Sandwiches, Burgers & Grill in Dubai, Sharjah, Ajman',
+    title: 'Hot N Cool UAE | Restaurants in Dubai, Sharjah & Ajman',
     description:
-      'Club sandwiches, burgers, charcoal grill and fresh juices in Dubai, Sharjah and Ajman, with branches open 24 hours. Find your nearest Hot N Cool.',
+      'Explore Hot N Cool UAE for burgers, shawarma, biriyani, charcoal grill and fresh juices. View our menu, find your nearest branch and call to order.',
   },
   menu: {
     path: '/menu/',
     nav: 'Menu',
-    title: 'Hot N Cool Menu | Sandwiches, Burgers, Charcoal Grill & Juices',
+    title: 'Hot N Cool Menu & Prices | Burgers, Shawarma, Biriyani, Juices',
     description:
-      'The Hot N Cool menu: club sandwiches, Zinger and Angus burgers, charcoal grill, peri peri, shawarma, fresh juices and karak tea, with prices in AED.',
+      'The Hot N Cool menu with prices in AED: Zinger burgers, club sandwiches, charcoal grill, shawarma, biriyani, broasted chicken, juices and karak tea.',
   },
   about: {
     path: '/about/',
     nav: 'About Us',
     title: 'About Hot N Cool | Grill, Burgers & Fresh Juices in the UAE',
     description:
-      'Hot N Cool is a UAE cafeteria serving sandwiches, burgers, charcoal grill and fresh juices to everyone, from Kerala and India to Europe and Africa.',
+      'Hot N Cool is a UAE restaurant and cafeteria serving sandwiches, burgers, charcoal grill and fresh juices to everyone, from Kerala and India to Europe and Africa.',
   },
   offers: {
     path: '/offers/',
@@ -49,7 +51,7 @@ export const pages: Record<PageId, PageMeta> = {
     nav: 'Locations',
     title: 'Hot N Cool Locations | Dubai, Sharjah & Ajman',
     description:
-      'Find your nearest Hot N Cool restaurant in Dubai, Sharjah or Ajman. Addresses, phone numbers and directions for every branch.',
+      'Find your nearest Hot N Cool: Gold Souk Extension and Baniyas in Dubai, Muweilah and Al Taawun in Sharjah, Al Jurf in Ajman. Hours, phones, directions.',
     // The page appears once at least one branch is confirmed.
     hidden: branches.length === 0,
   },
@@ -81,10 +83,13 @@ export const pages: Record<PageId, PageMeta> = {
 
 export const navPages = Object.values(pages).filter((page) => page.nav && !page.hidden)
 
-/** One page of the website. Branches have a page each, built from src/data/branches.ts. */
+export const categoryPath = (id: CategoryId) => `${pages.menu.path}${categoryPages[id].slug}/`
+
+/** One page of the website. Branches and menu categories have a page each, built from src/data. */
 export interface Route extends PageMeta {
-  id: PageId | 'branch'
+  id: PageId | 'branch' | 'category'
   branch?: Branch
+  category?: MenuCategory
 }
 
 /** Every page that gets published. */
@@ -94,8 +99,15 @@ export const routes: Route[] = [
     id: 'branch' as const,
     branch,
     path: branchPath(branch),
-    title: `${branchTitle(branch)}, ${branch.emirate} | Phone & Directions`,
+    title: branch.title,
     description: branch.description,
+  })),
+  ...menu.map((category) => ({
+    id: 'category' as const,
+    category,
+    path: categoryPath(category.id),
+    title: categoryPages[category.id].title,
+    description: categoryPages[category.id].description,
   })),
 ]
 

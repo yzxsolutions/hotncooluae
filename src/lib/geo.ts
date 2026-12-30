@@ -20,3 +20,7 @@ export function onMap(from: Position, to: Position) {
   const { north, east } = offset(from, to)
   return { left: `${50 + (east / MAP_RADIUS) * 50}%`, top: `${50 - (north / MAP_RADIUS) * 50}%` }
 }
+
+/** "about 900 m", "about 9 km" */
+export const distance = (metres: number) =>
+  metres < 1000 ? `about ${metres} m` : `about ${Math.round(metres / 1000)} km`

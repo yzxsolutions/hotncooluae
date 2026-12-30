@@ -24,9 +24,17 @@ export interface MenuItem {
   photo?: PhotoName
 }
 
+/** Also the anchor on the menu page, e.g. /menu/#hot-beverages. Never change one: links to it would stop working. */
+export type CategoryId =
+  | 'burgers' | 'sandwiches' | 'grilled-chicken' | 'shawarma' | 'fried-chicken' | 'pizza'
+  | 'biriyani' | 'hot-beverages' | 'fresh-juices' | 'milkshakes' | 'desserts'
+
+/** The words for each category's own page are in src/data/categories.ts. */
 export interface MenuCategory {
-  id: string
+  id: CategoryId
   name: string
+  /** Other words and spellings the menu search should find */
+  alsoKnownAs?: string
   side: Side
   photo: PhotoName
   focus?: string
@@ -58,7 +66,7 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
-    id: 'grilled-chicken', name: 'Charcoal Grill', side: 'hot', photo: 'grilled-chicken',
+    id: 'grilled-chicken', name: 'Charcoal Grill', alsoKnownAs: 'grilled bbq barbecue', side: 'hot', photo: 'grilled-chicken',
     items: [
       { id: 'grill-chicken', name: 'Grill Chicken', description: 'Normal or spicy, with khubz, salad and fries.', price: [28, 46], featured: true, photo: 'grilled-chicken' },
       { id: 'green-chilli-chicken', name: 'Green Chilli Chicken', price: [29, 48] },
@@ -70,7 +78,7 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
-    id: 'shawarma', name: 'Shawarma & Paratha', side: 'hot', photo: 'shawarma',
+    id: 'shawarma', name: 'Shawarma & Paratha', alsoKnownAs: 'shawerma shwarma porotta', side: 'hot', photo: 'shawarma',
     items: [
       { id: 'shawarma-roll', name: 'Shawarma Roll', description: 'Served with pickles.', price: 7, featured: true, photo: 'shawarma' },
       { id: 'chicken-paratha', name: 'Chicken Paratha', price: 5 },
@@ -81,7 +89,7 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
-    id: 'fried-chicken', name: 'Broasted Chicken', side: 'hot', photo: 'fried-chicken',
+    id: 'fried-chicken', name: 'Broasted Chicken', alsoKnownAs: 'fried broast', side: 'hot', photo: 'fried-chicken',
     items: [
       { id: 'snack-meal', name: 'Snack Meal', description: '2 pieces of chicken, fries, ketchup, mayo and a bun.', price: 15 },
       { id: 'dinner-meal', name: 'Dinner Meal', description: '3 pieces of chicken, fries, ketchup, mayo and a bun.', price: 18 },
@@ -102,7 +110,7 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
-    id: 'biriyani', name: 'Biriyani', side: 'hot', photo: 'biriyani-claypot-tall', focus: '50% 78%',
+    id: 'biriyani', name: 'Biriyani', alsoKnownAs: 'biryani biriani briyani', side: 'hot', photo: 'biriyani-claypot-tall', focus: '50% 78%',
     items: [
       { id: 'chicken-biriyani', name: 'Chicken Biriyani', price: 16, photo: 'biriyani-leaf' },
       { id: 'mutton-biriyani', name: 'Mutton Biriyani', price: 22 },
@@ -113,7 +121,7 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
-    id: 'hot-beverages', name: 'Tea & Coffee', side: 'hot', photo: 'chai',
+    id: 'hot-beverages', name: 'Tea & Coffee', alsoKnownAs: 'chai saffron', side: 'hot', photo: 'chai',
     items: [
       { id: 'karak-tea', name: 'Karak Tea', price: [1.5, 3] },
       { id: 'fresh-milk-tea', name: 'Fresh Milk Tea', price: [3, 5] },
@@ -134,7 +142,7 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
-    id: 'milkshakes', name: 'Shakes', side: 'cool', photo: 'milkshake',
+    id: 'milkshakes', name: 'Shakes', alsoKnownAs: 'milkshakes', side: 'cool', photo: 'milkshake',
     items: [
       { id: 'chocolate-shake', name: 'Chocolate Shake', price: [13, 16] },
       { id: 'abbadi', name: 'Abbadi', price: [12, 15] },

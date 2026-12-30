@@ -12,6 +12,14 @@ interface PhotoProps {
   decorative?: boolean
 }
 
+/**
+ * For photos as wide as a phone's screen. A shade under 100vw, because the many
+ * phones 412px wide need 721 or 1081 pixels: one more than our 720 and 1080
+ * files, which made them download the next size up for nothing.
+ */
+export const FULL_WIDTH = '99vw'
+export const HERO_SIZES = `(width >= 64rem) 56vw, ${FULL_WIDTH}`
+
 export function photoSrcSet(name: PhotoName, format: 'avif' | 'webp') {
   const { folder, widths } = manifest[name]
   return widths.map((w) => `/images/${folder}/${name}-${w}.${format} ${w}w`).join(', ')

@@ -1,5 +1,5 @@
 import { Photo } from '../components/Photo'
-import { pages } from '../config/pages'
+import { categoryPath, pages } from '../config/pages'
 import { menu, type MenuCategory, type Side } from '../data/menu'
 
 /** The menu, divided the way the name is: a Hot half and a Cool half. */
@@ -39,7 +39,7 @@ function Half({ side, word, text }: { side: Side; word: string; text: string }) 
 function Tile({ category, large }: { category: MenuCategory; large: boolean }) {
   return (
     <li className="w-[44vw] max-w-56 shrink-0 snap-start lg:w-auto lg:max-w-none">
-      <a href={`${pages.menu.path}#${category.id}`} className="group block">
+      <a href={categoryPath(category.id)} className="group block">
         <span className="photo-hover block aspect-4/5 bg-navy-deep">
           <Photo
             name={category.photo}
